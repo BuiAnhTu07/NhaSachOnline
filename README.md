@@ -10,16 +10,11 @@ Views: Thư mục chứa các file Razor (tức là các file có đuôi .cshtml
  
 
 Chuỗi kết nối connection string sử dụng trong project:
-
-"Server=DESKTOP-EJIF44V;
+"Server=localhost\\SQLEXPRESS;
 Database=NhaSachOnline;
 Trusted_Connection=True;
 TrustServerCertificate=true;
 MultipleActiveResultSets=true"
-Server=DESKTOP-EJIF44V: tên máy chủ hoặc địa chỉ IP của máy chủ SQL Server.
-Database=NhaSachOnline: tên cơ sở dữ liệu của bạn.
-Trusted_Connection=True: sử dụng Windows Authentication để xác thực với máy chủ SQL Server.
-TrustServerCertificate=true: tin tưởng vào chứng chỉ của máy chủ SQL Server khi sử dụng SSL để mã hóa kết nối. Nếu chuỗi kết nối không có TrustServerCertificate=true sẽ gặp lỗi xác thực.
-MultipleActiveResultSets=true: cho phép thực hiện nhiều truy vấn trong một kết nối.
+
 
  
