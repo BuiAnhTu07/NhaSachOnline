@@ -1,0 +1,482 @@
+﻿@model IEnumerable<NhaSachOnline.Models.Product>
+
+@{
+    ViewData["Title"] = "Trang chủ - Nhà Sách Online";
+   var featuredBook = Model?.FirstOrDefault();
+   var totalBooks = Model?.Count() ?? 0;
+}
+
+<!-- Font tiếng Việt hiện đại & Bootstrap Icons -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+<style>
+    :root {
+        --bs-paper: #FAF7F2;
+        --bs-paper-deep: #F1EBE1;
+        --bs-forest: #1B4332;
+        --bs-forest-dark: #122E22;
+        --bs-terracotta: #C85A32;
+        --bs-ink: #1F2421;
+        --bs-muted: #6C757D;
+    }
+
+    .bookstore-page {
+        font-family: 'Be Vietnam Pro', sans-serif;
+        color: var(--bs-ink);
+    }
+
+    .font-serif {
+        font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* 1. HERO SECTION */
+    .editorial-hero {
+        background: radial-gradient(circle at 85% 20%, #2D6A4F 0%, var(--bs-forest) 55%, var(--bs-forest-dark) 100%);
+        border-radius: 1.5rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .editorial-hero::after {
+            content: "";
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 50%;
+            top: -100px;
+            right: -80px;
+            pointer-events: none;
+        }
+
+    .hero-search-box {
+        background: #ffffff;
+        border-radius: 999px;
+        padding: 6px 6px 6px 20px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    }
+
+        .hero-search-box input:focus {
+            box-shadow: none;
+        }
+
+    .btn-terracotta {
+        background-color: var(--bs-terracotta);
+        border-color: var(--bs-terracotta);
+        color: #fff;
+        transition: all 0.25s ease;
+    }
+
+        .btn-terracotta:hover {
+            background-color: #B04A25;
+            border-color: #B04A25;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+    /* Thẻ sách tiêu điểm trên Hero */
+    .spotlight-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 1.25rem;
+        padding: 1.25rem;
+        max-width: 310px;
+        margin-left: auto;
+    }
+
+    .spotlight-cover {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 0.75rem;
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    /* 2. THANH THỂ LOẠI DẠNG PILL */
+    .category-pill {
+        background-color: var(--bs-paper);
+        color: var(--bs-ink);
+        border: 1px solid #E5DDD0;
+        border-radius: 999px;
+        padding: 0.55rem 1.25rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+    }
+
+        .category-pill:hover,
+        .category-pill.active {
+            background-color: var(--bs-forest);
+            color: #fff;
+            border-color: var(--bs-forest);
+            transform: translateY(-2px);
+        }
+
+    /* 3. THẺ SÁCH (BOOK CARD) */
+    .book-item-card {
+        background: #fff;
+        border: 1px solid #EFECE6;
+        border-radius: 1.15rem;
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+        overflow: hidden;
+    }
+
+        .book-item-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px rgba(27, 67, 50, 0.1);
+            border-color: #DFD7C8;
+        }
+
+    /* Khung trưng bày bìa sách chuẩn tỉ lệ */
+    .book-stage {
+        background: linear-gradient(180deg, var(--bs-paper) 0%, var(--bs-paper-deep) 100%);
+        padding: 1.25rem;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        aspect-ratio: 4 / 4.6;
+        overflow: hidden;
+    }
+
+        .book-stage img {
+            max-height: 100%;
+            max-width: 82%;
+            object-fit: cover;
+            border-radius: 0.4rem;
+            box-shadow: -6px 10px 18px rgba(0, 0, 0, 0.16);
+            transition: transform 0.35s ease;
+        }
+
+    .book-item-card:hover .book-stage img {
+        transform: scale(1.05) rotate(-1deg);
+    }
+
+    /* Nút nổi xuất hiện khi hover */
+    .quick-actions {
+        position: absolute;
+        bottom: 12px;
+        left: 12px;
+        right: 12px;
+        display: flex;
+        gap: 8px;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: all 0.25s ease;
+    }
+
+    .book-item-card:hover .quick-actions {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .book-title-clamp {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        min-height: 2.75rem;
+        line-height: 1.38;
+    }
+
+    .price-tag {
+        color: var(--bs-terracotta);
+        font-weight: 700;
+        font-size: 1.15rem;
+        letter-spacing: -0.02em;
+    }
+
+    /* 4. DẢI CAM KẾT & BANNER PHỤ */
+    .trust-strip {
+        background-color: var(--bs-paper);
+        border: 1px solid #EAE2D6;
+        border-radius: 1.25rem;
+    }
+
+    .trust-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background-color: #fff;
+        color: var(--bs-forest);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        flex-shrink: 0;
+    }
+
+    .promo-card {
+        background: linear-gradient(120deg, var(--bs-paper) 0%, #EFE5D5 100%);
+        border: 1px solid #E5D9C5;
+        border-radius: 1.5rem;
+    }
+
+    @@media (max-width: 767.98px) {
+        .quick-actions {
+            opacity: 1;
+            transform: none;
+        }
+    }
+</style>
+
+<div class="bookstore-page pb-4">
+
+    <!-- 1. HERO BANNER PHONG CÁCH HIỆU SÁCH -->
+    <section class="editorial-hero text-white p-4 p-md-5 mb-5 shadow">
+        <div class="row align-items-center g-4 position-relative" style="z-index: 2;">
+            <div class="col-lg-7">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3"
+                     style="background: rgba(255,255,255,0.12); font-size: 0.85rem;">
+                    <i class="bi bi-bookmark-star-fill text-warning"></i>
+                    <span>Tuyển chọn hơn @totalBooks đầu sách bản quyền</span>
+                </div>
+
+                <h1 class="font-serif display-5 fw-bold mb-3 lh-sm">
+                    Mỗi cuốn sách mở ra <br class="d-none d-md-inline" />
+                    <span class="fst-italic" style="color: #F4D3A1;">một thế giới mới.</span>
+                </h1>
+
+                <p class="mb-4 text-white-50 fs-6" style="max-width: 520px;">
+                    Khám phá không gian đọc tinh chọn từ văn học kinh điển, tư duy kinh tế đến kỹ năng phát triển bản thân — giao tận tay toàn quốc.
+                </p>
+
+                <!-- Thanh tìm kiếm bo tròn -->
+                <form asp-controller="Home" asp-action="Index" method="get" class="hero-search-box d-flex align-items-center mb-4" style="max-width: 540px;">
+                    <i class="bi bi-search text-muted me-2"></i>
+                    <input type="text" name="searchString" class="form-control border-0 bg-transparent text-dark"
+                           placeholder="Tìm tên sách, tác giả, từ khóa..." />
+                    <button type="submit" class="btn btn-terracotta rounded-pill px-4 py-2 fw-semibold text-nowrap">
+                        Tìm sách
+                    </button>
+                </form>
+
+                <!-- Chỉ số tin cậy nhỏ -->
+                <div class="d-flex flex-wrap gap-4 small text-white-50">
+                    <span><i class="bi bi-check2-circle text-warning me-1"></i>Sách chính hãng NXB</span>
+                    <span><i class="bi bi-check2-circle text-warning me-1"></i>Đóng gói chống sốc</span>
+                    <span><i class="bi bi-check2-circle text-warning me-1"></i>Đổi trả 7 ngày</span>
+                </div>
+            </div>
+
+            <!-- Sách tiêu điểm lấy trực tiếp từ Model -->
+            <div class="col-lg-5 d-none d-lg-block">
+                @if (featuredBook != null)
+                {
+                    <div class="spotlight-card">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge rounded-pill bg-warning text-dark fw-semibold">Gợi ý hôm nay</span>
+                            <small class="text-white-50"><i class="bi bi-star-fill text-warning me-1"></i>4.9</small>
+                        </div>
+
+                        <a asp-controller="Product" asp-action="Details" asp-route-id="@featuredBook.Id" class="d-block mb-3">
+                            <img src="@(string.IsNullOrWhiteSpace(featuredBook.Image) ? "https://placehold.co/320x440/FAF7F2/1B4332?text=Book+Cover" : featuredBook.Image)"
+                                 alt="@featuredBook.Name"
+                                 class="spotlight-cover" />
+                        </a>
+
+                        <h6 class="fw-bold text-white text-truncate mb-1" title="@featuredBook.Name">@featuredBook.Name</h6>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span class="fw-bold fs-5" style="color: #F4D3A1;">@string.Format("{0:N0} ₫", featuredBook.Price)</span>
+                            <a asp-controller="Product" asp-action="Details" asp-route-id="@featuredBook.Id"
+                               class="btn btn-sm btn-light rounded-pill px-3 fw-semibold">
+                                Xem ngay
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. BỘ LỌC NHANH THEO THỂ LOẠI -->
+    <section class="mb-5">
+        <div class="d-flex align-items-center gap-2 overflow-auto pb-2">
+            <a asp-controller="Home" asp-action="Index" class="category-pill active">
+                <i class="bi bi-grid me-1"></i> Tất cả
+            </a>
+            <a asp-controller="Product" asp-action="Index" asp-route-category="VanHoc" class="category-pill">
+                <i class="bi bi-feather me-1"></i> Văn học
+            </a>
+            <a asp-controller="Product" asp-action="Index" asp-route-category="KinhTe" class="category-pill">
+                <i class="bi bi-graph-up-arrow me-1"></i> Kinh tế
+            </a>
+            <a asp-controller="Product" asp-action="Index" asp-route-category="KyNang" class="category-pill">
+                <i class="bi bi-lightbulb me-1"></i> Kỹ năng sống
+            </a>
+            <a asp-controller="Product" asp-action="Index" asp-route-category="ThieuNhi" class="category-pill">
+                <i class="bi bi-balloon-heart me-1"></i> Thiếu nhi
+            </a>
+            <a asp-controller="Product" asp-action="Index" asp-route-category="CongNghe" class="category-pill">
+                <i class="bi bi-cpu me-1"></i> Công nghệ
+            </a>
+            <a asp-controller="Product" asp-action="Index" asp-route-category="NgoaiNgu" class="category-pill">
+                <i class="bi bi-translate me-1"></i> Ngoại ngữ
+            </a>
+        </div>
+    </section>
+
+    <!-- 3. KỆ SÁCH NỔI BẬT (DỮ LIỆU TỪ DATABASE) -->
+    <section class="mb-5">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+            <div>
+                <span class="text-uppercase fw-semibold small" style="color: var(--bs-terracotta); letter-spacing: 0.08em;">
+                    Tủ sách chọn lọc
+                </span>
+                <h2 class="font-serif h3 fw-bold mb-0 mt-1">Sách nổi bật tại cửa hàng</h2>
+            </div>
+
+            <a asp-controller="Product" asp-action="Index"
+               class="text-decoration-none fw-semibold d-inline-flex align-items-center gap-1"
+               style="color: var(--bs-forest);">
+                Xem toàn bộ kệ sách <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+                @foreach (var item in Model)
+                {
+                    <div class="col">
+                        <article class="book-item-card h-100 d-flex flex-column">
+                            <!-- Khung trưng bày bìa sách -->
+                            <div class="book-stage">
+                                <a asp-controller="Product" asp-action="Details" asp-route-id="@item.Id"
+                                   class="d-flex align-items-center justify-content-center w-100 h-100">
+                                    <img src="@(string.IsNullOrWhiteSpace(item.Image) ? "https://placehold.co/300x420/FAF7F2/1B4332?text=No+Cover" : item.Image)"
+                                         alt="@item.Name"
+                                         loading="lazy" />
+                                </a>
+
+                                <!-- Thanh nút thao tác nhanh khi rê chuột -->
+                                <div class="quick-actions">
+                                    <a asp-controller="Cart" asp-action="AddToCart" asp-route-id="@item.Id"
+                                       class="btn btn-sm btn-terracotta rounded-pill flex-grow-1 fw-semibold shadow-sm">
+                                        <i class="bi bi-bag-plus me-1"></i> Thêm vào giỏ
+                                    </a>
+                                    <a asp-controller="Product" asp-action="Details" asp-route-id="@item.Id"
+                                       class="btn btn-sm btn-light rounded-circle shadow-sm"
+                                       style="width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center;"
+                                       title="Xem chi tiết">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Phần thông tin -->
+                            <div class="p-3 d-flex flex-column flex-grow-1">
+                                <div class="d-flex align-items-center justify-content-between mb-1">
+                                    <small class="text-muted">Bìa mềm</small>
+                                    <small class="text-warning">
+                                        <i class="bi bi-star-fill"></i>
+                                        <span class="text-muted ms-1">4.8</span>
+                                    </small>
+                                </div>
+
+                                <h3 class="fs-6 fw-bold mb-2 book-title-clamp">
+                                    <a asp-controller="Product" asp-action="Details" asp-route-id="@item.Id"
+                                       class="text-decoration-none text-dark" title="@item.Name">
+                                        @item.Name
+                                    </a>
+                                </h3>
+
+                                <div class="mt-auto pt-2 border-top d-flex align-items-center justify-content-between">
+                                    <span class="price-tag">@string.Format("{0:N0} ₫", item.Price)</span>
+                                    <a asp-controller="Cart" asp-action="AddToCart" asp-route-id="@item.Id"
+                                       class="btn btn-sm rounded-circle border"
+                                       style="width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; color: var(--bs-forest);"
+                                       title="Mua nhanh">
+                                        <i class="bi bi-cart-plus"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="trust-strip text-center py-5 px-3">
+                <i class="bi bi-book fs-1 mb-2 d-block" style="color: var(--bs-forest);"></i>
+                <h5 class="font-serif fw-bold">Kệ sách đang được cập nhật</h5>
+                <p class="text-muted small mb-0">Chưa có bản ghi nào được truyền từ Controller vào View.</p>
+            </div>
+        }
+    </section>
+
+    <!-- 4. DẢI CAM KẾT DỊCH VỤ TỐI GIẢN -->
+    <section class="trust-strip p-4 mb-5">
+        <div class="row g-4">
+            <div class="col-sm-6 col-lg-3">
+                <div class="d-flex align-items-center gap-3">
+                    <span class="trust-icon"><i class="bi bi-truck"></i></span>
+                    <div>
+                        <div class="fw-bold small">Freeship toàn quốc</div>
+                        <div class="text-muted" style="font-size: 0.8rem;">Cho đơn hàng từ 250.000₫</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="d-flex align-items-center gap-3">
+                    <span class="trust-icon"><i class="bi bi-patch-check"></i></span>
+                    <div>
+                        <div class="fw-bold small">Sách thật, giá tốt</div>
+                        <div class="text-muted" style="font-size: 0.8rem;">Trực tiếp từ các NXB lớn</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="d-flex align-items-center gap-3">
+                    <span class="trust-icon"><i class="bi bi-box2-heart"></i></span>
+                    <div>
+                        <div class="fw-bold small">Đóng gói 3 lớp</div>
+                        <div class="text-muted" style="font-size: 0.8rem;">Chống quăn góc, chống ẩm</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="d-flex align-items-center gap-3">
+                    <span class="trust-icon"><i class="bi bi-arrow-counterclockwise"></i></span>
+                    <div>
+                        <div class="fw-bold small">Đổi trả 7 ngày</div>
+                        <div class="text-muted" style="font-size: 0.8rem;">Nhanh gọn nếu có lỗi in ấn</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. BANNER ĐĂNG KÝ NHẬN TIN -->
+    <section class="promo-card p-4 p-md-5">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="badge rounded-pill mb-2 px-3 py-2" style="background-color: var(--bs-forest); color: #fff;">
+                    CLB Độc giả
+                </span>
+                <h3 class="font-serif fw-bold mb-2">Nhận mã giảm 15% cho đơn sách đầu tiên</h3>
+                <p class="text-muted mb-0">
+                    Mỗi tuần một lá thư nhỏ giới thiệu sách mới phát hành và ưu đãi độc quyền, không gửi thư rác.
+                </p>
+            </div>
+            <div class="col-lg-5">
+                <form method="post" class="d-flex gap-2 bg-white p-2 rounded-pill shadow-sm border">
+                    <input type="email" class="form-control border-0 bg-transparent ps-3" placeholder="Email của bạn..." required />
+                    <button type="submit" class="btn btn-terracotta rounded-pill px-4 fw-semibold text-nowrap">
+                        Đăng ký
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+</div>

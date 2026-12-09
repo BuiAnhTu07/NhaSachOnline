@@ -1,0 +1,143 @@
+﻿.bookstore-auth-wrapper {
+    min-height: calc(100vh - 120px);
+    background: linear-gradient(135deg, #fdfbf7 0%, #f3ece1 100%);
+    display: flex;
+    align-items: center;
+    padding: 3rem 0;
+}
+
+.bookstore-auth-card {
+    background: #ffffff;
+    border: 1px solid rgba(139, 94, 52, 0.14);
+    border-radius: 18px;
+    box-shadow: 0 18px 45px rgba(62, 44, 28, 0.08);
+    overflow: hidden;
+}
+
+.bookstore-auth-header {
+    background: linear-gradient(135deg, #2c4a3e 0%, #1e352c 100%);
+    color: #fff;
+    padding: 2rem 2rem 1.75rem;
+    text-align: center;
+}
+
+.bookstore-logo-badge {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.14);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.85rem;
+    color: #f4d38c;
+}
+
+.bookstore-auth-body {
+    padding: 2rem 2.25rem 2.25rem;
+}
+
+.bookstore-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #3d342b;
+    margin-bottom: 0.4rem;
+}
+
+.bookstore-input-group {
+    position: relative;
+}
+
+.bookstore-input-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9a8c7e;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+}
+
+.bookstore-control {
+    padding: 0.7rem 0.95rem 0.7rem 2.65rem;
+    border: 1.5px solid #e5ddd3;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    color: #2b2520;
+    background-color: #fcfbfa;
+    transition: all 0.2s ease;
+}
+
+    .bookstore-control:focus {
+        background-color: #ffffff;
+        border-color: #2c4a3e;
+        box-shadow: 0 0 0 0.22rem rgba(44, 74, 62, 0.14);
+    }
+
+    .bookstore-control::placeholder {
+        color: #b2a699;
+    }
+
+.btn-bookstore {
+    background: linear-gradient(135deg, #2c4a3e 0%, #233c32 100%);
+    border: none;
+    border-radius: 10px;
+    padding: 0.78rem 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    color: #ffffff;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+    .btn-bookstore:hover {
+        background: linear-gradient(135deg, #233c32 0%, #192c24 100%);
+        color: #ffffff;
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(44, 74, 62, 0.24);
+    }
+
+    .btn-bookstore:active {
+        transform: translateY(0);
+    }
+
+.bookstore-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #a3978a;
+    font-size: 0.85rem;
+    margin: 1.5rem 0 1.15rem;
+}
+
+    .bookstore-divider::before,
+    .bookstore-divider::after {
+        content: "";
+        flex: 1;
+        border-bottom: 1px solid #ece5dc;
+    }
+
+    .bookstore-divider:not(:empty)::before {
+        margin-right: 0.75rem;
+    }
+
+    .bookstore-divider:not(:empty)::after {
+        margin-left: 0.75rem;
+    }
+
+.bookstore-link {
+    color: #b4692c;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+    .bookstore-link:hover {
+        color: #8f4f1c;
+        text-decoration: underline;
+    }
+
+.validation-summary-errors ul {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+}
