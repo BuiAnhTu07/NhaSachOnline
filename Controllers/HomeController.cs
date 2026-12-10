@@ -5,6 +5,9 @@ using System.Diagnostics;
 
 namespace NhaSachOnline.Controllers
 {
+
+
+
     public class HomeController : Controller
     {
         public readonly NhaSachOnlineContext _context;

@@ -1,0 +1,70 @@
+@model IEnumerable<NhaSachOnline.Models.Product>
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Quản lý sản phẩm";
+    var culture = CultureInfo.GetCultureInfo("vi-VN");
+}
+
+<link rel="stylesheet" href="@Url.Content("~/css/products.css")" />
+
+<div class="product-management">
+
+    <div class="product-header">
+        <div>
+            <h1>Quản lý sản phẩm</h1>
+            <p>Danh sách sản phẩm của nhà sách</p>
+        </div>
+
+        <a asp-action="Create" class="btn-add-product">+ Thêm sản phẩm</a>
+    </div>
+
+    <div class="product-table-card">
+        <div class="table-responsive">
+            <table class="product-table">
+                <thead>
+                    <tr>
+                        <th>Tên sản phẩm</th>
+                        <th>Giá bán</th>
+                        <th>Số lượng</th>
+                        <th>Hình ảnh</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="product-name">@Html.DisplayFor(model => item.Name)</td>
+
+                            <td class="product-price">@string.Format(culture, "{0:N0} ₫", item.Price)</td>
+
+                            <td class="product-quantity">@Html.DisplayFor(model => item.Quantity)</td>
+
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(item.Image))
+                                {
+                                    <img src="@item.Image" alt="@item.Name" class="product-image" />
+                                }
+                                else
+                                {
+                                    <span>Chưa có ảnh</span>
+                                }
+                            </td>
+
+                            <td>
+                                <div class="product-actions">
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="action-btn btn-edit">Sửa</a>
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="action-btn btn-details">Chi tiết</a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="action-btn btn-delete">Xóa</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

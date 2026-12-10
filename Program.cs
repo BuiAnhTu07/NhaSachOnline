@@ -41,10 +41,15 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 
+// Routing dành cho khu vực Admin
+app.MapControllerRoute(
+    name: "areas",
+    pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
+
+// Routing mặc định dành cho khách hàng
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
-    .WithStaticAssets();
+    pattern: "{controller=Home}/{action=Index}/{id?}");
 
 
 app.Run();
