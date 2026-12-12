@@ -1,0 +1,20 @@
+﻿@model List<NhaSachOnline.Models.Product>
+
+@{
+    ViewData["Title"] = "Sản phẩm";
+}
+
+<h1>Danh sách sản phẩm</h1>
+
+@foreach (var item in Model)
+{
+    <div>
+        <img src="@item.Image" width="150" alt="@item.Name" />
+
+        <h3>@item.Name</h3>
+
+        <p>Giá: @item.Price VNĐ</p>
+
+        <p>Số lượng: @item.Quantity</p>
+    </div>
+}

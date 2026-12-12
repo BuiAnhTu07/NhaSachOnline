@@ -1,0 +1,121 @@
+﻿@{
+    var title = ViewData["Title"] ?? "Quản trị hệ thống";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@title - NhaSachOnline Admin</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/Admin.css" asp-append-version="true" />
+</head>
+
+<body>
+
+    <!-- GIỮ NGUYÊN: Sidebar quản trị -->
+    <aside class="admin-sidebar">
+
+        <div class="admin-brand">
+            <h2>NhaSachOnline</h2>
+            <span>ADMIN PANEL</span>
+        </div>
+
+        <div class="admin-menu-title">QUẢN LÝ CỬA HÀNG</div>
+
+        <nav class="admin-menu">
+
+            <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="admin-menu-link">
+                Tổng quan
+            </a>
+
+            <a asp-area="Admin" asp-controller="Products" asp-action="Index" class="admin-menu-link">
+                Quản lý sản phẩm
+            </a>
+
+            <a asp-area="Admin" asp-controller="Products" asp-action="Create" class="admin-menu-link">
+                Thêm sản phẩm
+            </a>
+
+            @* THÊM MỚI *@
+            <a asp-area="Admin" asp-controller="Customers" asp-action="Index" class="admin-menu-link">
+                Quản lý khách hàng
+            </a>
+
+        </nav>
+
+        @* THÊM: Menu tài khoản *@
+
+        <div class="admin-menu-title">TÀI KHOẢN</div>
+
+        <nav class="admin-menu">
+
+            <a asp-area="" asp-controller="Home" asp-action="Index" class="admin-menu-link">
+                Về cửa hàng
+            </a>
+
+            <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                <button type="submit" class="admin-menu-link admin-logout">
+                    Đăng xuất
+                </button>
+            </form>
+
+        </nav>
+
+    </aside>
+
+    @* THÊM: Khu vực nội dung chính *@
+
+    <div class="admin-main">
+
+        @* THÊM: Header *@
+
+        <header class="admin-header">
+
+            <div>
+                <h3>Trang quản trị</h3>
+                <span>Hệ thống quản lý nhà sách</span>
+            </div>
+
+            <div class="admin-account">
+
+                <div class="admin-avatar">A</div>
+
+                <div>
+                    <strong>@User.Identity?.Name</strong>
+                    <span>Quản trị viên</span>
+                </div>
+
+            </div>
+
+        </header>
+
+        @* THÊM: Hiển thị nội dung của View *@
+
+        <main class="admin-content">
+
+            @RenderBody()
+
+        </main>
+
+        @* THÊM: Footer *@
+
+        <footer class="admin-footer">
+            &copy; @DateTime.Now.Year - NhaSachOnline - Administration
+        </footer>
+
+    </div>
+
+    @* GIỮ NGUYÊN *@
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    @* THÊM: Cho phép View con sử dụng JavaScript *@
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

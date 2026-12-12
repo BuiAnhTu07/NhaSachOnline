@@ -30,7 +30,7 @@ namespace NhaSachOnline.Controllers
             if (ModelState.IsValid)
             {
                 var email = model.Email.Trim();
-                var userExisting = _context.User.FirstOrDefault(u => u.Email == email);
+                var userExisting = _context.Users.FirstOrDefault(u => u.Email == email);
 
                 if (userExisting != null)
                 {
@@ -42,12 +42,12 @@ namespace NhaSachOnline.Controllers
                 {
                     FullName = model.FullName.Trim(),
                     Email = email,
-                    Password = model.Password,
+                    Password = model.Password.Trim(),
                     IsAdmin = false,
                     RegisterDate = DateTime.Now
                 };
 
-                _context.User.Add(user);
+                _context.Users.Add(user);
                 _context.SaveChanges();
 
                 return RedirectToAction("Index", "Home");
@@ -71,29 +71,39 @@ namespace NhaSachOnline.Controllers
             }
 
             var email = model.Email.Trim();
-            var user = await _context.User.FirstOrDefaultAsync(u => u.Email == email);
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.Email == email);
 
-            if (user == null || user.Password.Trim() != model.Password.Trim())
+            
+            if (user == null || string.IsNullOrWhiteSpace(user.Password) || string.IsNullOrEmpty(model.Password) || user.Password != model.Password)
             {
                 ModelState.AddModelError("Password", "Email hoặc mật khẩu không đúng");
                 return View(model);
             }
+            string role = user.IsAdmin == true ? "Admin" : "User";
 
             var claims = new List<Claim>
             {
-                new Claim(ClaimTypes.Name, user.FullName ?? user.Email!),
-                new Claim(ClaimTypes.Email, user.Email!),
+                new Claim(ClaimTypes.Name, user.FullName ?? email),
+                new Claim(ClaimTypes.Email, user.Email ?? email),
                 new Claim("userId", user.Id.ToString()),
-                new Claim("IsAdmin", user.IsAdmin.ToString())
+                new Claim("IsAdmin", (user.IsAdmin == true).ToString()),
+                new Claim(ClaimTypes.Role, role)
             };
+
 
             var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
             var claimsPrincipal = new ClaimsPrincipal(claimsIdentity);
 
             await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, claimsPrincipal);
 
-            return RedirectToAction("Index", "Home");
+
+            if (user.IsAdmin == true)
+            {
+                return RedirectToAction("Index", "Dashboard", new { area = "Admin" });
+            }
+            return RedirectToAction("Index", "Home", new { area = "" });
         }
+
 
         [HttpPost]
         [Authorize]
@@ -103,6 +113,13 @@ namespace NhaSachOnline.Controllers
             await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
             return RedirectToAction("Index", "Home");
         }
-    }
-}
 
+
+        public IActionResult AccessDenied()
+        {
+            Response.StatusCode = 403;
+            return View();
+        }
+    }
+
+}

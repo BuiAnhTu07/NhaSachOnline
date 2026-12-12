@@ -1,0 +1,120 @@
+﻿@model NhaSachOnline.ViewModel.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Tổng quan hệ thống";
+}
+
+<link rel="stylesheet" href="~/css/Dashboard.css" asp-append-version="true" />
+
+<div class="dashboard">
+
+    <div class="dashboard-heading">
+        <h1>Tổng quan hệ thống</h1>
+        <p>Thống kê hoạt động và tình trạng kho sách</p>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card">
+            <span>Tổng sản phẩm</span>
+            <h2>@Model.TotalProducts</h2>
+            <p>Số đầu sách trong hệ thống</p>
+        </div>
+
+        <div class="dashboard-card">
+            <span>Sách trong kho</span>
+            <h2>@Model.TotalStock</h2>
+            <p>Tổng số cuốn sách còn lại</p>
+        </div>
+
+        <div class="dashboard-card">
+            <span>Khách hàng</span>
+            <h2>@Model.TotalCustomers</h2>
+            <p>Tài khoản khách hàng</p>
+        </div>
+
+        <div class="dashboard-card">
+            <span>Quản trị viên</span>
+            <h2>@Model.TotalAdmins</h2>
+            <p>Tài khoản quản trị hệ thống</p>
+        </div>
+
+        <div class="dashboard-card dashboard-warning">
+            <span>Cảnh báo tồn kho</span>
+            <h2>@Model.LowStockProducts</h2>
+            <p>Sản phẩm có số lượng từ 5 trở xuống</p>
+        </div>
+
+        <div class="dashboard-card">
+            <span>Giá trị tồn kho</span>
+            <h2>@Model.TotalInventoryValue.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN")) đ</h2>
+            <p>Tổng giá trị kho theo giá bán</p>
+        </div>
+
+    </div>
+
+    <div class="dashboard-table">
+
+        <div class="dashboard-table-header">
+            <div>
+                <h3>Cảnh báo tồn kho</h3>
+                <p>Danh sách sản phẩm cần kiểm tra và bổ sung</p>
+            </div>
+
+            <a asp-area="Admin" asp-controller="Products" asp-action="Index" class="dashboard-button">Quản lý sản phẩm</a>
+        </div>
+
+        @if (Model.LowStockProductList.Count == 0)
+        {
+            <div class="dashboard-empty">
+                Không có sản phẩm nào cần cảnh báo tồn kho.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Giá bán</th>
+                            <th>Số lượng</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model.LowStockProductList)
+                        {
+                            <tr>
+                                <td>@item.Id</td>
+                                <td>@item.Name</td>
+                                <td>@Html.DisplayFor(modelItem => item.Price) đ</td>
+                                <td>@item.Quantity</td>
+
+                                <td>
+                                    @if (item.Quantity == 0)
+                                    {
+                                        <span class="stock-status stock-empty">Hết hàng</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="stock-status stock-low">Sắp hết hàng</span>
+                                    }
+                                </td>
+
+                                <td>
+                                    <a asp-area="Admin" asp-controller="Products" asp-action="Edit" asp-route-id="@item.Id" class="dashboard-edit">Cập nhật</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+    </div>
+
+</div>

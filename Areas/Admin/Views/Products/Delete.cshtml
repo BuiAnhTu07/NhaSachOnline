@@ -1,50 +1,141 @@
 @model NhaSachOnline.Models.Product
 
 @{
-    ViewData["Title"] = "Delete";
+    ViewData["Title"] = "Xóa sản phẩm";
 }
 
-<h1>Delete</h1>
+<link rel="stylesheet"
+      href="~/css/Delete.css"
+      asp-append-version="true" />
 
-<h3>Are you sure you want to delete this?</h3>
-<div>
-    <h4>NhaSachOnline.Models.Product</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Name)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Name)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Price)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Price)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Quantity)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Quantity)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Image)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Image)
-        </dd>
-    </dl>
-    <form asp-action="Delete">
-        <input type="hidden" asp-for="Id" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-action="Index">Back to List</a>
-    </form>
+<div class="delete-container">
+
+    <!-- Tiêu đề -->
+    <div class="delete-header">
+
+        <span class="delete-subtitle">
+            NHÀ SÁCH ONLINE
+        </span>
+
+        <h1>Xóa sản phẩm</h1>
+
+        <p>Quản lý thông tin sản phẩm trong cửa hàng</p>
+
+    </div>
+
+    <!-- Cảnh báo xóa -->
+    <div class="delete-warning">
+
+        <div class="delete-warning-icon">
+            ⚠
+        </div>
+
+        <div>
+            <h3>
+                Bạn có chắc chắn muốn xóa sản phẩm này?
+            </h3>
+
+            <p>
+                Vui lòng kiểm tra thông tin trước khi xác nhận.
+                Thao tác này không thể hoàn tác trực tiếp.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="delete-card">
+
+        <div class="delete-product">
+
+            <!-- Image -->
+            <div class="delete-image-section">
+
+                <img src="@Model.Image"
+                     alt="@Model.Name"
+                     class="delete-image" />
+
+            </div>
+
+            <!-- Thông tin sản phẩm -->
+            <div class="delete-information">
+
+                <span class="delete-label">
+                    THÔNG TIN SẢN PHẨM
+                </span>
+
+                <!-- Name -->
+                <h2 class="delete-product-name">
+                    @Html.DisplayFor(model => model.Name)
+                </h2>
+
+                <hr class="delete-divider" />
+
+                <!-- Price -->
+                <div class="delete-price-section">
+
+                    <span class="delete-field-label">
+                        Giá sản phẩm
+                    </span>
+
+                    <div class="delete-price">
+                        @Convert.ToDecimal(Model.Price).ToString("N0",
+                            new System.Globalization.CultureInfo("vi-VN")) ₫
+                    </div>
+
+                </div>
+
+                <!-- Quantity -->
+                <div class="delete-quantity">
+
+                    <span>Số lượng trong kho</span>
+
+                    <strong>
+                        @Html.DisplayFor(model => model.Quantity)
+                    </strong>
+
+                </div>
+
+                <!-- Image URL -->
+                <div class="delete-image-link">
+
+                    <span class="delete-field-label">
+                        Đường dẫn hình ảnh
+                    </span>
+
+                    <div class="delete-url">
+                        @Html.DisplayFor(model => model.Image)
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <hr class="delete-divider" />
+
+        <!-- Form xác nhận xóa -->
+        <form asp-action="Delete" method="post"
+              class="delete-actions">
+
+            <input type="hidden" asp-for="Id" />
+
+            <a asp-action="Index"
+               class="delete-btn delete-btn-back">
+
+                ← Quay lại danh sách
+
+            </a>
+
+            <button type="submit"
+                    class="delete-btn delete-btn-confirm">
+
+                Xác nhận xóa sản phẩm
+
+            </button>
+
+        </form>
+
+    </div>
+
 </div>

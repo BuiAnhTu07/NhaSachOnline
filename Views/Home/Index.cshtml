@@ -359,10 +359,24 @@
 
                                 <!-- Thanh nút thao tác nhanh khi rê chuột -->
                                 <div class="quick-actions">
-                                    <a asp-controller="Cart" asp-action="AddToCart" asp-route-id="@item.Id"
-                                       class="btn btn-sm btn-terracotta rounded-pill flex-grow-1 fw-semibold shadow-sm">
-                                        <i class="bi bi-bag-plus me-1"></i> Thêm vào giỏ
-                                    </a>
+                                    <form asp-controller="Cart"
+                                          asp-action="Add"
+                                          method="post"
+                                          class="flex-grow-1">
+
+                                        <input type="hidden" name="id" value="@item.Id" />
+
+                                        <input type="hidden" name="quantity" value="1" />
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-terracotta rounded-pill w-100 fw-semibold shadow-sm">
+
+                                            <i class="bi bi-bag-plus me-1"></i>
+                                            Thêm vào giỏ
+
+                                        </button>
+
+                                    </form>
                                     <a asp-controller="Product" asp-action="Details" asp-route-id="@item.Id"
                                        class="btn btn-sm btn-light rounded-circle shadow-sm"
                                        style="width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center;"
@@ -391,12 +405,29 @@
 
                                 <div class="mt-auto pt-2 border-top d-flex align-items-center justify-content-between">
                                     <span class="price-tag">@string.Format("{0:N0} ₫", item.Price)</span>
-                                    <a asp-controller="Cart" asp-action="AddToCart" asp-route-id="@item.Id"
-                                       class="btn btn-sm rounded-circle border"
-                                       style="width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; color: var(--bs-forest);"
-                                       title="Mua nhanh">
-                                        <i class="bi bi-cart-plus"></i>
-                                    </a>
+                                    <form asp-controller="Cart"
+                                          asp-action="Add"
+                                          method="post"
+                                          class="m-0">
+
+                                        <input type="hidden" name="id" value="@item.Id" />
+
+                                        <input type="hidden" name="quantity" value="1" />
+
+                                        <button type="submit"
+                                                class="btn btn-sm rounded-circle border"
+                                                style="width: 36px; height: 36px;
+                                            display: inline-flex;
+                                            align-items: center;
+                                            justify-content: center;
+                                            color: var(--bs-forest);"
+                                                title="Mua nhanh">
+
+                                            <i class="bi bi-cart-plus"></i>
+
+                                        </button>
+
+                                    </form>
                                 </div>
                             </div>
                         </article>

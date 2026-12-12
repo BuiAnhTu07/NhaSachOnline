@@ -1,45 +1,119 @@
 @model NhaSachOnline.Models.Product
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Chi tiết sản phẩm";
 }
 
-<h1>Details</h1>
+<link rel="stylesheet"
+      href="~/css/Details.css"
+      asp-append-version="true" />
 
-<div>
-    <h4>Product</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Name)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Name)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Price)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Price)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Quantity)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Quantity)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Image)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Image)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+<div class="details-container">
+
+    <!-- Tiêu đề -->
+    <div class="details-header">
+        <span class="details-subtitle">NHÀ SÁCH ONLINE</span>
+        <h1>Chi tiết sản phẩm</h1>
+        <p>Xem thông tin chi tiết của sản phẩm</p>
+    </div>
+
+    <div class="details-card">
+
+        <!-- Hình ảnh sản phẩm -->
+        <div class="details-image-section">
+
+            <img src="@Model.Image"
+                 alt="@Model.Name"
+                 class="details-image" />
+
+        </div>
+
+        <!-- Thông tin sản phẩm -->
+        <div class="details-information">
+
+            <span class="details-label">
+                THÔNG TIN SẢN PHẨM
+            </span>
+
+            <!-- Name -->
+            <h2 class="details-name">
+                @Html.DisplayFor(model => model.Name)
+            </h2>
+
+            <hr class="details-divider" />
+
+            <!-- Price -->
+            <div class="details-price-section">
+
+                <span class="details-field-label">
+                    Giá sản phẩm
+                </span>
+
+                <div class="details-price">
+                    @Convert.ToDecimal(Model.Price).ToString("N0",
+                        new System.Globalization.CultureInfo("vi-VN")) ₫
+                </div>
+
+            </div>
+
+            <!-- Quantity -->
+            <div class="details-quantity">
+
+                <span>Số lượng trong kho</span>
+
+                <strong>
+                    @Html.DisplayFor(model => model.Quantity)
+                </strong>
+
+            </div>
+
+            <!-- Trạng thái dựa trên số lượng -->
+            @if (Model.Quantity > 0)
+            {
+                <span class="details-stock in-stock">
+                    ● Còn hàng
+                </span>
+            }
+            else
+            {
+                <span class="details-stock out-of-stock">
+                    ● Hết hàng
+                </span>
+            }
+
+            <!-- Image -->
+            <div class="details-image-link">
+
+                <span class="details-field-label">
+                    Đường dẫn hình ảnh
+                </span>
+
+                <div class="details-url">
+                    @Html.DisplayFor(model => model.Image)
+                </div>
+
+            </div>
+
+            <hr class="details-divider" />
+
+            <!-- Chức năng -->
+            <div class="details-actions">
+
+                <a asp-action="Edit"
+                   asp-route-id="@Model?.Id"
+                   class="details-btn details-btn-edit">
+                    Chỉnh sửa sản phẩm
+                </a>
+
+                <a asp-action="Index"
+                   class="details-btn details-btn-back">
+                    ← Quay lại danh sách
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </div>

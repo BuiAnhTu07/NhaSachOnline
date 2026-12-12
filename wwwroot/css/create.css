@@ -1,0 +1,236 @@
+﻿/* =================================
+   CREATE PAGE - NHASACHONLINE
+================================= */
+
+.create-container {
+    --primary-color: #bc5c35;
+    --primary-hover: #9f4725;
+    --cream-color: #f7f4ed;
+    --border-color: #e8e3da;
+    --text-color: #282923;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+    color: var(--text-color);
+}
+
+/* Header */
+
+.create-header {
+    margin-bottom: 30px;
+}
+
+.create-subtitle {
+    color: var(--primary-color);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.create-header h1 {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin: 10px 0;
+}
+
+.create-header p {
+    font-size: 15px;
+    color: #85817a;
+    margin: 0;
+}
+
+/* Card */
+
+.create-card {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 35px;
+    box-shadow: 0 10px 35px rgba(60, 45, 25, 0.06);
+}
+
+.create-card-header h2 {
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin: 0 0 8px;
+}
+
+.create-card-header p {
+    font-size: 14px;
+    color: #85817a;
+    margin: 0;
+}
+
+.create-divider {
+    border: 0;
+    height: 1px;
+    background: var(--border-color);
+    opacity: 1;
+    margin: 25px 0;
+}
+
+/* Form group */
+
+.create-container .form-group {
+    margin-bottom: 25px;
+    min-width: 0;
+}
+
+.create-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+/* Label */
+
+.create-container .control-label {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+/* Input */
+
+.create-container .form-control {
+    width: 100%;
+    min-height: 52px;
+    padding: 13px 16px;
+    box-sizing: border-box;
+    background: #fcfbf8;
+    border: 1px solid #ded9d0;
+    border-radius: 10px;
+    color: var(--text-color);
+    font-size: 15px;
+    transition: all 0.25s ease;
+}
+
+    .create-container .form-control::placeholder {
+        color: #aaa59c;
+        font-size: 14px;
+    }
+
+    .create-container .form-control:hover {
+        border-color: #c9b4a6;
+    }
+
+    .create-container .form-control:focus {
+        background: #ffffff;
+        border-color: var(--primary-color);
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(188, 92, 53, 0.1);
+    }
+
+/* Validation */
+
+.create-container .text-danger {
+    display: block;
+    color: #c0392b !important;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.create-container .input-validation-error {
+    border-color: #c0392b;
+    background: #fff8f7;
+}
+
+/* Buttons */
+
+.create-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.create-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* Nút quay lại */
+
+.create-btn-back {
+    background: #ffffff;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+    .create-btn-back:hover {
+        background: #f7eae3;
+        color: var(--primary-color);
+        transform: translateY(-2px);
+    }
+
+/* Nút thêm sản phẩm */
+
+.create-btn-submit {
+    background: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    color: #ffffff;
+}
+
+    .create-btn-submit:hover {
+        background: var(--primary-hover);
+        border-color: var(--primary-hover);
+        color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(188, 92, 53, 0.2);
+    }
+
+.create-btn:focus-visible {
+    outline: 3px solid #e4b39c;
+    outline-offset: 3px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .create-container {
+        padding: 25px 15px;
+    }
+
+    .create-header h1 {
+        font-size: 28px;
+    }
+
+    .create-card {
+        padding: 22px;
+        border-radius: 18px;
+    }
+
+    .create-card-header h2 {
+        font-size: 20px;
+    }
+
+    .create-form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .create-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .create-btn {
+        width: 100%;
+    }
+}

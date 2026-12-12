@@ -1,0 +1,167 @@
+﻿/* Tiêu đề */
+
+.customers-heading {
+    margin-bottom: 25px;
+}
+
+    .customers-heading h1 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #302a25;
+        margin-bottom: 8px;
+    }
+
+    .customers-heading p {
+        color: #85817a;
+        font-size: 14px;
+    }
+
+/* Thống kê khách hàng */
+
+.customers-summary {
+    background: #ffffff;
+    border: 1px solid #e8e3da;
+    border-left: 4px solid #bc5c35;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 300px;
+    margin-bottom: 25px;
+}
+
+    .customers-summary span {
+        font-size: 14px;
+        color: #85817a;
+    }
+
+    .customers-summary h2 {
+        font-size: 32px;
+        font-weight: 700;
+        color: #bc5c35;
+        margin: 10px 0 0;
+    }
+
+/* Khung quản lý */
+
+.customers-container {
+    background: #ffffff;
+    border: 1px solid #e8e3da;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+/* Tìm kiếm */
+
+.customers-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+    .customers-search input {
+        width: 100%;
+        max-width: 400px;
+        padding: 12px 16px;
+        border: 1px solid #ded8cf;
+        border-radius: 8px;
+        outline: none;
+    }
+
+        .customers-search input:focus {
+            border-color: #bc5c35;
+            box-shadow: 0 0 0 3px rgba(188, 92, 53, 0.1);
+        }
+
+.customers-button {
+    background: #bc5c35;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+    .customers-button:hover {
+        background: #9f4725;
+    }
+
+.customers-reset {
+    padding: 12px 15px;
+    color: #62554a;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Bảng khách hàng */
+
+.customers-table th {
+    background: #f7f4ed;
+    color: #62554a;
+    font-size: 13px;
+    padding: 15px;
+    white-space: nowrap;
+}
+
+.customers-table td {
+    padding: 16px 15px;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.customers-table tbody tr:hover {
+    background: #fcfaf7;
+}
+
+/* Vai trò */
+
+.customers-role {
+    display: inline-block;
+    background: #e8f3eb;
+    color: #38784b;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* Nút xem chi tiết */
+
+.customers-details {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid #bc5c35;
+    border-radius: 6px;
+    color: #bc5c35;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+    .customers-details:hover {
+        background: #bc5c35;
+        color: #ffffff;
+    }
+
+.customers-empty {
+    background: #f7f4ed;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    color: #62554a;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .customers-search {
+        flex-wrap: wrap;
+    }
+
+        .customers-search input {
+            max-width: 100%;
+        }
+
+    .customers-container {
+        padding: 15px;
+    }
+}

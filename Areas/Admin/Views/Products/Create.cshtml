@@ -4,45 +4,127 @@
     ViewData["Title"] = "Create";
 }
 
-<h1>Create</h1>
+<link rel="stylesheet"
+      href="~/css/Create.css"
+      asp-append-version="true" />
 
-<h4>Product</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="create-container">
 
-            <div class="form-group">
-                <label asp-for="Name" class="control-label"></label>
-                <input asp-for="Name" class="form-control" />
-                <span asp-validation-for="Name" class="text-danger"></span>
-            </div>
+    <div class="create-header">
+        <span class="create-subtitle">
+            NHÀ SÁCH ONLINE
+        </span>
 
-            <div class="form-group">
-                <label asp-for="Price" class="control-label"></label>
-                <input asp-for="Price" class="form-control" />
-                <span asp-validation-for="Price" class="text-danger"></span>
-            </div>
+        <h1>Thêm sản phẩm mới</h1>
 
-            <div class="form-group">
-                <label asp-for="Quantity" class="control-label"></label>
-                <input asp-for="Quantity" class="form-control" />
-                <span asp-validation-for="Quantity" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="Image" class="control-label"></label>
-                <input asp-for="Image" class="form-control" />
-                <span asp-validation-for="Image" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
-        </form>
+        <p>Bổ sung sản phẩm vào danh sách của cửa hàng.</p>
     </div>
-</div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
+    <div class="create-card">
+
+        <div class="create-card-header">
+            <h2>Thông tin sản phẩm</h2>
+            <p>Vui lòng nhập thông tin sản phẩm bên dưới.</p>
+        </div>
+
+        <hr class="create-divider" />
+
+        <form asp-action="Create">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger">
+            </div>
+
+            <!-- Name -->
+            <div class="form-group">
+
+                <label asp-for="Name" class="control-label">
+                    Tên sản phẩm
+                </label>
+
+                <input asp-for="Name"
+                       class="form-control"
+                       placeholder="Nhập tên sản phẩm..." />
+
+                <span asp-validation-for="Name"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <div class="create-form-row">
+
+                <!-- Price -->
+                <div class="form-group">
+
+                    <label asp-for="Price" class="control-label">
+                        Giá sản phẩm
+                    </label>
+
+                    <input asp-for="Price"
+                           class="form-control"
+                           placeholder="Nhập giá sản phẩm..." />
+
+                    <span asp-validation-for="Price"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- Quantity -->
+                <div class="form-group">
+
+                    <label asp-for="Quantity" class="control-label">
+                        Số lượng
+                    </label>
+
+                    <input asp-for="Quantity"
+                           class="form-control"
+                           placeholder="Nhập số lượng..." />
+
+                    <span asp-validation-for="Quantity"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- Image -->
+            <div class="form-group">
+
+                <label asp-for="Image" class="control-label">
+                    Đường dẫn hình ảnh
+                </label>
+
+                <input asp-for="Image"
+                       class="form-control"
+                       placeholder="Nhập đường dẫn hình ảnh..." />
+
+                <span asp-validation-for="Image"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <hr class="create-divider" />
+
+            <!-- Các nút chức năng -->
+            <div class="create-actions">
+
+                <a asp-action="Index"
+                   class="create-btn create-btn-back">
+                    ← Quay lại danh sách
+                </a>
+
+                <input type="submit"
+                       value="Thêm sản phẩm"
+                       class="create-btn create-btn-submit" />
+
+            </div>
+
+        </form>
+
+    </div>
+
 </div>

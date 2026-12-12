@@ -1,11 +1,12 @@
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using NhaSachOnline.Models;
 namespace NhaSachOnline.Areas.Admin.Controllers;
 
 [Area("Admin")]
-
+[Authorize(Roles = "Admin")]
 
 public class ProductsController : Controller
     

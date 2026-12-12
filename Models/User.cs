@@ -10,7 +10,6 @@ namespace NhaSachOnline.Models;
 public partial class User
 {
     [Key]
-    [Column("id")]
     public int Id { get; set; }
 
     [StringLength(50)]
@@ -19,16 +18,16 @@ public partial class User
     [StringLength(50)]
     public string? FullName { get; set; }
 
-    [Column("password")]
     [StringLength(255)]
     public string? Password { get; set; }
 
-    [Column("isAdmin")]
-    [StringLength(50)]
     public bool? IsAdmin { get; set; }
 
     [Column(TypeName = "datetime")]
     public DateTime? RegisterDate { get; set; }
 
     public int? Recoverycode { get; set; }
+
+    [InverseProperty("User")]
+    public virtual ICollection<Order> Orders { get; set; } = new List<Order>();
 }

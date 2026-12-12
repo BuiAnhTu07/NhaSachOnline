@@ -6,25 +6,46 @@ namespace NhaSachOnline.Models;
 
 public partial class NhaSachOnlineContext : DbContext
 {
-    public NhaSachOnlineContext()
-    {
-    }
-
     public NhaSachOnlineContext(DbContextOptions<NhaSachOnlineContext> options)
         : base(options)
     {
     }
 
+    public virtual DbSet<Order> Orders { get; set; }
+
+    public virtual DbSet<OrderLine> OrderLines { get; set; }
+
     public virtual DbSet<Product> Products { get; set; }
-    public virtual DbSet<User> User { get; set; }
 
-
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Server=localhost\\SQLEXPRESS; Database=NhaSachOnline;Trusted_Connection=True;TrustServerCertificate=true;MultipleActiveResultSets=true");
+    public virtual DbSet<User> Users { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<Order>(entity =>
+        {
+            entity.HasOne(d => d.User).WithMany(p => p.Orders)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Orders_User");
+        });
+
+        modelBuilder.Entity<OrderLine>(entity =>
+        {
+            entity.HasOne(d => d.Order).WithMany(p => p.OrderLines)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_OrderLines_Orders");
+
+            entity.HasOne(d => d.Product).WithMany(p => p.OrderLines)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_OrderLines_Products");
+        });
+
+        modelBuilder.Entity<User>(entity =>
+        {
+            entity.HasIndex(e => e.Email, "UX_User_Email")
+                .IsUnique()
+                .HasFilter("([Email] IS NOT NULL)");
+        });
+
         OnModelCreatingPartial(modelBuilder);
     }
 

@@ -21,4 +21,7 @@ public partial class Product
     public int? Quantity { get; set; }
 
     public string? Image { get; set; }
+
+    [InverseProperty("Product")]
+    public virtual ICollection<OrderLine> OrderLines { get; set; } = new List<OrderLine>();
 }

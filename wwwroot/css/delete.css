@@ -1,0 +1,372 @@
+﻿/* =================================
+   DELETE PAGE - NHASACHONLINE
+================================= */
+
+.delete-container {
+    --delete-primary: #bc5c35;
+    --delete-cream: #f7f4ed;
+    --delete-border: #e8e3da;
+    --delete-text: #282923;
+    --delete-danger: #c0392b;
+    --delete-danger-hover: #a93226;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+    color: var(--delete-text);
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+.delete-header {
+    margin-bottom: 28px;
+}
+
+.delete-subtitle {
+    color: var(--delete-primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.delete-header h1 {
+    font-size: 36px;
+    font-weight: 750;
+    color: var(--delete-text);
+    margin: 10px 0;
+}
+
+.delete-header p {
+    font-size: 15px;
+    color: #85817a;
+    margin: 0;
+}
+
+/* ==============================
+   WARNING
+============================== */
+
+.delete-warning {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 25px;
+    margin-bottom: 25px;
+    background: #fff5f2;
+    border: 1px solid #edc4ba;
+    border-left: 5px solid var(--delete-danger);
+    border-radius: 14px;
+}
+
+.delete-warning-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    background: #f9e4dd;
+    color: var(--delete-danger);
+    border-radius: 50%;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.delete-warning h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #a93226;
+    margin: 0 0 7px;
+}
+
+.delete-warning p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #946259;
+    margin: 0;
+}
+
+/* ==============================
+   PRODUCT CARD
+============================== */
+
+.delete-card {
+    background: #ffffff;
+    border: 1px solid var(--delete-border);
+    border-radius: 24px;
+    padding: 35px;
+    box-shadow: 0 10px 35px rgba(60, 45, 25, 0.06);
+}
+
+.delete-product {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 45px;
+}
+
+/* ==============================
+   PRODUCT IMAGE
+============================== */
+
+.delete-image-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    padding: 35px;
+    background: linear-gradient( 145deg, #f8f5ef, #ece7db );
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.delete-image {
+    display: block;
+    width: 100%;
+    max-width: 270px;
+    max-height: 380px;
+    object-fit: contain;
+    border-radius: 5px;
+    filter: drop-shadow( 10px 15px 12px rgba(0, 0, 0, 0.18) );
+    transition: transform 0.3s ease;
+}
+
+    .delete-image:hover {
+        transform: scale(1.04);
+    }
+
+/* ==============================
+   INFORMATION
+============================== */
+
+.delete-information {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 15px 0;
+    min-width: 0;
+}
+
+.delete-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--delete-primary);
+}
+
+.delete-product-name {
+    font-size: 34px;
+    font-weight: 750;
+    line-height: 1.3;
+    color: var(--delete-text);
+    margin: 15px 0 0;
+}
+
+.delete-divider {
+    border: 0;
+    height: 1px;
+    background: var(--delete-border);
+    opacity: 1;
+    margin: 25px 0;
+}
+
+/* ==============================
+   PRICE
+============================== */
+
+.delete-price-section {
+    margin-bottom: 25px;
+}
+
+.delete-field-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #817d76;
+    margin-bottom: 8px;
+}
+
+.delete-price {
+    color: var(--delete-primary);
+    font-size: 34px;
+    font-weight: 750;
+}
+
+/* ==============================
+   QUANTITY
+============================== */
+
+.delete-quantity {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px;
+    margin-bottom: 25px;
+    background: var(--delete-cream);
+    border-radius: 12px;
+}
+
+    .delete-quantity span {
+        font-size: 14px;
+        color: #77736b;
+    }
+
+    .delete-quantity strong {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--delete-text);
+    }
+
+/* ==============================
+   IMAGE URL
+============================== */
+
+.delete-url {
+    padding: 13px 15px;
+    background: var(--delete-cream);
+    border: 1px solid var(--delete-border);
+    border-radius: 10px;
+    font-size: 13px;
+    color: #77736b;
+    overflow-wrap: anywhere;
+}
+
+/* ==============================
+   ACTION BUTTONS
+============================== */
+
+.delete-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* Back button */
+
+.delete-btn-back {
+    background: #ffffff;
+    border: 1px solid var(--delete-primary);
+    color: var(--delete-primary);
+}
+
+    .delete-btn-back:hover {
+        background: #f7eae3;
+        color: var(--delete-primary);
+        transform: translateY(-2px);
+    }
+
+/* Delete button */
+
+.delete-btn-confirm {
+    background: var(--delete-danger);
+    border: 1px solid var(--delete-danger);
+    color: #ffffff;
+}
+
+    .delete-btn-confirm:hover {
+        background: var(--delete-danger-hover);
+        border-color: var(--delete-danger-hover);
+        color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(192, 57, 43, 0.25);
+    }
+
+.delete-btn:focus-visible {
+    outline: 3px solid #e4b39c;
+    outline-offset: 3px;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 992px) {
+
+    .delete-product {
+        gap: 25px;
+    }
+
+    .delete-card {
+        padding: 25px;
+    }
+
+    .delete-product-name {
+        font-size: 30px;
+    }
+
+    .delete-image-section {
+        min-height: 350px;
+        padding: 25px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .delete-container {
+        padding: 25px 15px;
+    }
+
+    .delete-header h1 {
+        font-size: 28px;
+    }
+
+    .delete-product {
+        grid-template-columns: 1fr;
+    }
+
+    .delete-card {
+        padding: 20px;
+    }
+
+    .delete-image-section {
+        min-height: 300px;
+    }
+
+    .delete-image {
+        max-height: 280px;
+    }
+
+    .delete-product-name {
+        font-size: 27px;
+    }
+
+    .delete-price {
+        font-size: 28px;
+    }
+
+    .delete-warning {
+        align-items: flex-start;
+        padding: 18px;
+        gap: 12px;
+    }
+
+        .delete-warning h3 {
+            font-size: 15px;
+        }
+
+    .delete-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .delete-btn {
+        width: 100%;
+    }
+}

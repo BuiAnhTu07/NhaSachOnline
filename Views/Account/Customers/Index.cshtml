@@ -1,0 +1,88 @@
+﻿@model List<NhaSachOnline.ViewModel.CustomerViewModel>
+
+@{
+    ViewData["Title"] = "Quản lý khách hàng";
+}
+
+<link rel="stylesheet" href="~/css/customers.css" asp-append-version="true" />
+
+<div class="customers">
+
+    <div class="customers-heading">
+        <h1>Quản lý khách hàng</h1>
+        <p>Danh sách tài khoản khách hàng của nhà sách</p>
+    </div>
+
+    <div class="customers-summary">
+        <span>Tổng số kết quả</span>
+        <h2>@Model.Count</h2>
+    </div>
+
+    <div class="customers-container">
+
+        <form asp-area="Admin" asp-controller="Customers" asp-action="Index" method="get" class="customers-search">
+
+            <input type="text" name="search" value="@ViewData["Search"]" placeholder="Nhập họ tên hoặc email..." />
+
+            <button type="submit" class="customers-button">Tìm kiếm</button>
+
+            <a asp-area="Admin" asp-controller="Customers" asp-action="Index" class="customers-reset">Làm mới</a>
+
+        </form>
+
+        @if (Model.Count == 0)
+        {
+            <div class="customers-empty">
+                Không tìm thấy khách hàng.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+
+                <table class="table customers-table">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Họ và tên</th>
+                            <th>Email</th>
+                            <th>Ngày đăng ký</th>
+                            <th>Vai trò</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Id</td>
+
+                                <td>@item.FullName</td>
+
+                                <td>@item.Email</td>
+
+                                <td>@(item.RegisterDate?.ToString("dd/MM/yyyy") ?? "Chưa cập nhật")</td>
+
+                                <td>
+                                    <span class="customers-role">Khách hàng</span>
+                                </td>
+
+                                <td>
+                                    <a asp-area="Admin" asp-controller="Customers" asp-action="Details" asp-route-id="@item.Id" class="customers-details">Chi tiết</a>
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+
+    </div>
+
+</div>
