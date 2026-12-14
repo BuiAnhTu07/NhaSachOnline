@@ -1,0 +1,46 @@
+@model Order
+<section class="panel">
+    <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
+        <h2 class="mb-0">Đơn hàng #@Model.Id</h2>
+        <strong class="badge bg-success p-2">@Shop.Status(Model.Status)</strong>
+    </div>
+    <p class="mt-2">Đặt lúc @Model.OrderDate.ToString("HH:mm dd/MM/yyyy")</p>
+    <div class="row gy-3 mt-1 mb-4">
+        <div class="col-lg-7">
+            <h3 class="h5">Thông tin giao hàng</h3>
+            <p class="mb-1">@Model.Fullname · @Model.Phone</p>
+            <p>@Model.Address</p>
+            @if (!string.IsNullOrWhiteSpace(Model.Note)) { <p>Ghi chú — @Model.Note</p> }
+            <strong>@(Model.PaymentMethod == "COD" ? "Thanh toán khi nhận hàng" : Model.PaymentMethod) · @(Model.PaymentStatus switch { "Paid" => "Đã thanh toán", "Unpaid" => "Chưa thanh toán", _ => Model.PaymentStatus })</strong>
+        </div>
+        @if (Model.History.Any())
+        {
+            <div class="col-lg-5">
+                <h3 class="h5">Hành trình đơn hàng</h3>
+                <ol class="list-unstyled border-start ps-3">
+                    @foreach (var item in Model.History.OrderBy(h => h.Id))
+                    {
+                        <li class="mb-2"><small>@item.ChangedAt.ToString("dd/MM/yyyy HH:mm")</small> · @Shop.Status(item.Status)</li>
+                    }
+                </ol>
+            </div>
+        }
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Tên sách</th><th>Số lượng</th><th class="text-end">Đơn giá</th><th class="text-end">Thành tiền</th></tr></thead>
+            <tbody>
+                @foreach (var line in Model.OrderLines)
+                {
+                    <tr>
+                        <td>@(line.BookName ?? line.Product?.Name ?? $"Sách #{line.ProductId}")</td>
+                        <td>@line.Quantity</td>
+                        <td class="text-end text-nowrap">@Shop.Money(line.UnitPrice)</td>
+                        <td class="text-end text-nowrap">@Shop.Money(line.Quantity * line.UnitPrice)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <h3 class="text-end h5 mt-3 mb-0">Tổng tiền · @Shop.Money(Model.TotalAmount)</h3>
+</section>

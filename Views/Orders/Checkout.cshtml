@@ -1,0 +1,39 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "Đặt hàng";
+}
+<div class="section-heading"><h1>Xác nhận đặt hàng</h1><a asp-controller="Cart" asp-action="Index">← Sửa giỏ hàng</a></div>
+<ol class="steps"><li>Giỏ hàng</li><li aria-current="step">Thông tin giao hàng</li><li>Hoàn tất</li></ol>
+<form asp-action="Checkout" method="post" class="checkout-layout">
+    <input type="hidden" asp-for="CheckoutKey" />
+    <section class="panel fields">
+        <h2>Thông tin giao hàng</h2>
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+        <label asp-for="Fullname">Họ tên người nhận</label>
+        <input asp-for="Fullname" class="form-control" autocomplete="name" required />
+        <span asp-validation-for="Fullname"></span>
+        <label asp-for="Phone">Số điện thoại</label>
+        <input asp-for="Phone" type="tel" autocomplete="tel" class="form-control" required />
+        <span asp-validation-for="Phone"></span>
+        <label asp-for="Address">Địa chỉ giao hàng</label>
+        <textarea asp-for="Address" class="form-control" rows="3" placeholder="Số nhà, đường, phường/xã, tỉnh/thành phố" autocomplete="street-address" required></textarea>
+        <span asp-validation-for="Address"></span>
+        <label asp-for="Note">Ghi chú (không bắt buộc)</label>
+        <textarea asp-for="Note" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Note"></span>
+    </section>
+    <aside class="panel summary">
+        <h2>Đơn hàng của bạn</h2>
+        @foreach (var item in Model.Items)
+        {
+            <div class="summary-row"><span>@item.Name × @item.Quantity</span><strong>@Shop.Money(item.Total)</strong></div>
+        }
+        <div class="summary-row"><span>Phí vận chuyển</span><strong>0 ₫</strong></div>
+        <div class="summary-row total"><span>Tổng tiền</span><strong>@Shop.Money(Model.Total)</strong></div>
+        <p><svg class="ico" aria-hidden="true"><use href="#parcel"/></svg> Thanh toán khi nhận hàng (COD)</p>
+        <button class="btn-shop-accent w-100" type="submit">Xác nhận đặt hàng</button>
+    </aside>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

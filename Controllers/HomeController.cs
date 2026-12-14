@@ -1,36 +1,33 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Identity.Client;
+using Microsoft.EntityFrameworkCore;
 using NhaSachOnline.Models;
+using NhaSachOnline.ViewModel;
 using System.Diagnostics;
 
-namespace NhaSachOnline.Controllers
+namespace NhaSachOnline.Controllers;
+
+public class HomeController(NhaSachOnlineContext db) : Controller
 {
-
-
-
-    public class HomeController : Controller
+    [HttpGet]
+    public async Task<IActionResult> Index(string? searchString)
     {
-        public readonly NhaSachOnlineContext _context;
-        public HomeController(NhaSachOnlineContext context)
-        {
-            _context = context;
-        }
+        if (!string.IsNullOrWhiteSpace(searchString))
+            return RedirectToAction("Index", "Products", new { search = searchString.Trim() });
 
-        public IActionResult Index()
+        return View(new BookListViewModel
         {
-            List<Product> products = _context.Products.ToList();
-            return View(products);
-        }
-
-        public IActionResult Privacy()
-        {
-            return View();
-        }
-
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        }
+            Products = await db.Products.AsNoTracking().Include(p => p.Author).Include(p => p.Category)
+                .OrderByDescending(p => p.Id).Take(12).ToListAsync(),
+            Categories = await db.Categories.AsNoTracking().Where(c => c.Products.Any())
+                .OrderBy(c => c.Name).ToListAsync(),
+            TotalProducts = await db.Products.CountAsync()
+        });
     }
+
+    public IActionResult Privacy() => View();
+
+    [IgnoreAntiforgeryToken]
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    public IActionResult Error() =>
+        View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
 }

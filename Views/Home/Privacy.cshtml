@@ -1,6 +1,14 @@
-﻿@{
-    ViewData["Title"] = "Privacy Policy";
+@{
+    ViewData["Title"] = "Chính sách bảo mật";
 }
-<h1>@ViewData["Title"]</h1>
-
-<p>Use this page to detail your site's privacy policy.</p>
+<article class="panel prose">
+    <h1>Chính sách bảo mật</h1>
+    <h2>Thông tin tài khoản</h2>
+    <p>Nhà sách sử dụng email để nhận diện tài khoản, họ tên để hiển thị trong hồ sơ và điền sẵn tên người nhận. Bạn có thể sửa họ tên hoặc đổi mật khẩu trong <a asp-controller="Account" asp-action="Profile">hồ sơ cá nhân</a>.</p>
+    <h2>Đơn hàng</h2>
+    <p>Thông tin người nhận, số điện thoại, địa chỉ, ghi chú và danh sách sách được lưu cùng đơn hàng để nhà sách xử lý việc giao hàng. Bạn có thể xem lại thông tin trong <a asp-controller="Orders" asp-action="Index">đơn hàng của tôi</a>.</p>
+    <h2>Phiên làm việc và cookie</h2>
+    <p>Website dùng cookie để duy trì đăng nhập, nhận diện phiên giỏ hàng và xác minh yêu cầu gửi biểu mẫu. Khi dùng máy tính chung, hãy bỏ chọn ghi nhớ đăng nhập và đăng xuất sau khi mua sách.</p>
+    <h2>Ảnh bìa sách</h2>
+    <p>Một số ảnh bìa được tải trực tiếp từ trang lưu trữ ảnh bên ngoài. Khi tải ảnh, trình duyệt gửi yêu cầu đến máy chủ đó.</p>
+</article>

@@ -1,155 +1,75 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using NhaSachOnline.Models;
-using NhaSachOnline.ViewModel;
-using System.Text.Json;
+using NhaSachOnline.Services;
 
-namespace NhaSachOnline.Controllers
+namespace NhaSachOnline.Controllers;
+
+[ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+public class CartController(NhaSachOnlineContext context, CartService cartService) : Controller
 {
-    public class CartController : Controller
+    [HttpGet]
+    public async Task<IActionResult> Index() => View(await cartService.GetItemsAsync());
+
+    [HttpPost]
+    public Task<IActionResult> Add(int id, int quantity = 1) =>
+        ChangeQuantity(id, quantity, add: true);
+
+    [HttpPost]
+    public Task<IActionResult> Update(int id, int quantity) =>
+        ChangeQuantity(id, quantity, add: false);
+
+    private async Task<IActionResult> ChangeQuantity(int id, int quantity, bool add)
     {
-        public readonly NhaSachOnlineContext _context;
+        if (!ModelState.IsValid || quantity <= 0)
+            return Error("Số lượng phải là số nguyên dương.");
 
-        public CartController(NhaSachOnlineContext context)
-        {
-            _context = context;
-        }
+        var cart = cartService.GetCart();
+        if (!cart.TryGetValue(id, out var current) && !add)
+            return Error("Sách không còn trong giỏ hàng.");
 
-        // Hiển thị giỏ hàng
-        public IActionResult Index()
-        {
-            var cart = GetCart();
+        var product = await context.Products.AsNoTracking()
+            .Where(p => p.Id == id)
+            .Select(p => new { p.Price, p.Quantity })
+            .FirstOrDefaultAsync();
 
-            var ids = cart.Keys.ToList();
+        if (product == null) return Error("Sách đã ngừng bán.");
+        if (decimal.Round(product.Price ?? 0m, 2, MidpointRounding.AwayFromZero) <= 0)
+            return Error("Sách chưa có giá bán hợp lệ.");
 
-            var products = _context.Products
-                .Where(p => ids.Contains(p.Id))
-                .ToList();
+        long requested = add ? (long)current + quantity : quantity;
+        if (requested > (product.Quantity ?? 0))
+            return Error($"Kho chỉ còn {Math.Max(0, product.Quantity ?? 0)} cuốn.");
 
-            var items = products.Select(p => new CartItemViewModel
-            {
-                ProductId = p.Id,
-                Name = p.Name ?? string.Empty,
-                Images = p.Image,
-                Price = Convert.ToDecimal(p.Price),
-                Quantity = cart[p.Id]
-            }).ToList();
+        if (cart.Values.Sum(q => (long)q) - current + requested > int.MaxValue)
+            return Error("Tổng số lượng trong giỏ quá lớn.");
 
-            return View(items);
-        }
+        cart[id] = (int)requested;
+        cartService.SaveCart(cart);
 
-        // Thêm sản phẩm vào giỏ hàng
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public IActionResult Add(int id, int quantity = 1)
-        {
-            if (!ModelState.IsValid || quantity <= 0)
-            {
-                return BadRequest();
-            }
+        TempData["Success"] = add ? "Đã thêm sách vào giỏ hàng." : "Đã cập nhật số lượng.";
+        return RedirectToAction(nameof(Index));
+    }
 
-            var product = _context.Products
-                .FirstOrDefault(p => p.Id == id);
+    private IActionResult Error(string message)
+    {
+        TempData["Error"] = message;
+        return RedirectToAction(nameof(Index));
+    }
 
-            if (product == null)
-            {
-                return NotFound();
-            }
+    [HttpPost]
+    public IActionResult Remove(int id)
+    {
+        cartService.Remove(id);
+        TempData["Success"] = "Đã xóa sách khỏi giỏ hàng.";
+        return RedirectToAction(nameof(Index));
+    }
 
-            var cart = GetCart();
-
-            int currentQuantity = 0;
-
-            if (cart.ContainsKey(id))
-            {
-                currentQuantity = cart[id];
-            }
-
-            if (quantity > Convert.ToInt32(product.Quantity)
-                           - currentQuantity)
-            {
-                TempData["CartError"] = "Không đủ hàng trong kho";
-                return RedirectToAction("Index");
-            }
-
-            if (Convert.ToDecimal(product.Price) <= 0)
-            {
-                TempData["CartError"] = "Giá sản phẩm không hợp lệ";
-                return RedirectToAction("Index");
-            }
-
-            if (cart.ContainsKey(id))
-            {
-                cart[id] += quantity;
-            }
-            else
-            {
-                cart.Add(id, quantity);
-            }
-
-            SaveCart(cart);
-
-            return RedirectToAction("Index");
-        }
-
-        // Lấy giỏ hàng từ Session
-        private Dictionary<int, int> GetCart()
-        {
-            var json = HttpContext.Session.GetString("Cart");
-
-            if (string.IsNullOrEmpty(json))
-            {
-                return new Dictionary<int, int>();
-            }
-
-            return JsonSerializer
-                .Deserialize<Dictionary<int, int>>(json)
-                ?? new Dictionary<int, int>();
-        }
-
-        // Lưu giỏ hàng vào Session
-        private void SaveCart(Dictionary<int, int> cart)
-        {
-            var json = JsonSerializer.Serialize(cart);
-
-            HttpContext.Session.SetString("Cart", json);
-        }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public IActionResult Update(int id, int quantity)
-        {
-            if (!ModelState.IsValid || quantity <= 0)
-            {
-                TempData["CartError"] = "Số lượng không hợp lệ";
-                return RedirectToAction("Index");
-            }
-
-            var product = _context.Products
-                .FirstOrDefault(p => p.Id == id);
-
-            if (product == null)
-            {
-                return NotFound();
-            }
-
-            var cart = GetCart();
-
-            if (!cart.ContainsKey(id))
-            {
-                return RedirectToAction("Index");
-            }
-
-            if (quantity > product.Quantity)
-            {
-                TempData["CartError"] = "Không đủ hàng trong kho";
-                return RedirectToAction("Index");
-            }
-
-            cart[id] = quantity;
-
-            SaveCart(cart);
-
-            return RedirectToAction("Index");
-        }
+    [HttpPost]
+    public IActionResult Clear()
+    {
+        cartService.Clear();
+        TempData["Success"] = "Đã làm trống giỏ hàng.";
+        return RedirectToAction(nameof(Index));
     }
 }

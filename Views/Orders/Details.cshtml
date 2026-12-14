@@ -1,0 +1,13 @@
+@model Order
+@{
+    ViewData["Title"] = $"Đơn hàng #{Model.Id}";
+}
+<div class="section-heading"><h1>Chi tiết đơn hàng</h1><a asp-action="Index">← Đơn hàng của tôi</a></div>
+<partial name="_OrderDetails" model="Model" />
+@if (Model.Status == "Pending" && Model.PaymentStatus == "Unpaid")
+{
+    <form asp-action="Cancel" method="post" data-confirm="Bạn chắc chắn muốn hủy đơn hàng này?" class="mt-4 text-end">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button class="btn btn-outline-danger" type="submit">Hủy đơn hàng</button>
+    </form>
+}

@@ -1,0 +1,18 @@
+@{
+    var current = (int)ViewData["Page"]!;
+    var pages = (int)ViewData["Pages"]!;
+    var filters = Context.Request.Query.Where(q => new[] { "search", "status", "customerId", "low" }.Contains(q.Key))
+        .ToDictionary(q => q.Key, q => q.Value.ToString());
+}
+<nav class="pager" aria-label="Phân trang">
+    <span>Tổng cộng @ViewData["Total"] kết quả</span>
+    @if (current > 1)
+    {
+        <a asp-action="Index" asp-all-route-data="@filters" asp-route-page="@(current - 1)">← Trước</a>
+    }
+    <span>Trang @current / @pages</span>
+    @if (current < pages)
+    {
+        <a asp-action="Index" asp-all-route-data="@filters" asp-route-page="@(current + 1)">Sau →</a>
+    }
+</nav>

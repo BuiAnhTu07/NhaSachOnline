@@ -1,0 +1,88 @@
+@model BookListViewModel
+@{
+    ViewData["Title"] = "Tất cả sách";
+    var title = Model.Categories.FirstOrDefault(c => c.Id == Model.CategoryId)?.Name ?? "Tất cả sách";
+    var start = Math.Max(1, Math.Min(Model.CurrentPage - 2, Model.TotalPages - 4));
+    string? PageLink(int number) => Url.Action("Index", "Products", new {
+        page = number, Model.Search, Model.CategoryId, Model.AuthorId, Model.Sort, Model.InStock
+    });
+}
+<div class="section-heading">
+    <h1>@title</h1>
+    <span>@Model.TotalProducts đầu sách</span>
+</div>
+<div class="catalog">
+    <aside class="panel filters">
+        <h2><svg class="ico" aria-hidden="true"><use href="#sliders"/></svg> Bộ lọc</h2>
+        <form asp-action="Index" method="get" class="fields">
+            <label asp-for="Search">Từ khóa</label>
+            <input class="form-control" asp-for="Search" type="search" maxlength="200" placeholder="Tên sách, tác giả…" />
+            <label asp-for="CategoryId">Thể loại</label>
+            <select class="form-select" asp-for="CategoryId">
+                <option value="">Tất cả thể loại</option>
+                @foreach (var c in Model.Categories)
+                {
+                    <option value="@c.Id">@c.Name</option>
+                }
+            </select>
+            <label asp-for="AuthorId">Tác giả</label>
+            <select class="form-select" asp-for="AuthorId">
+                <option value="">Tất cả tác giả</option>
+                @foreach (var a in Model.Authors)
+                {
+                    <option value="@a.Id">@a.Name</option>
+                }
+            </select>
+            <label asp-for="Sort">Sắp xếp</label>
+            <select class="form-select" asp-for="Sort">
+                <option value="">Mới nhất</option>
+                <option value="price_asc">Giá tăng dần</option>
+                <option value="price_desc">Giá giảm dần</option>
+                <option value="name">Tên sách A – Z</option>
+            </select>
+            <label><input asp-for="InStock" /> Chỉ sách còn hàng</label>
+            <button type="submit" class="btn-shop-primary">Áp dụng</button>
+            <a asp-action="Index" class="btn-shop-outline">Xóa bộ lọc</a>
+        </form>
+    </aside>
+    <section aria-label="Kết quả tìm kiếm">
+        @if (!string.IsNullOrWhiteSpace(Model.Search))
+        {
+            <p>Kết quả cho “<strong>@Model.Search</strong>”</p>
+        }
+        @if (Model.Products.Count == 0)
+        {
+            <div class="empty-state">
+                <h2>Không tìm thấy sách</h2>
+                <p>Hãy thử từ khóa khác hoặc bỏ bớt bộ lọc.</p>
+                <a asp-action="Index" class="btn-shop-primary">Xem tất cả sách</a>
+            </div>
+        }
+        else
+        {
+            <div class="book-grid">
+                @foreach (var book in Model.Products)
+                {
+                    <partial name="_BookCard" model="book" />
+                }
+            </div>
+        }
+        @if (Model.TotalPages > 1)
+        {
+            <nav class="pages" aria-label="Chọn trang">
+                @if (Model.CurrentPage > 1)
+                {
+                    <a href="@PageLink(Model.CurrentPage - 1)" aria-label="Trang trước">←</a>
+                }
+                @for (int i = start; i <= Math.Min(start + 4, Model.TotalPages); i++)
+                {
+                    <a href="@PageLink(i)" aria-current="@(i == Model.CurrentPage ? "page" : null)">@i</a>
+                }
+                @if (Model.CurrentPage < Model.TotalPages)
+                {
+                    <a href="@PageLink(Model.CurrentPage + 1)" aria-label="Trang sau">→</a>
+                }
+            </nav>
+        }
+    </section>
+</div>

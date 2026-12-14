@@ -1,0 +1,25 @@
+@model List<CustomerViewModel>
+@{ ViewData["Title"] = "Khách hàng"; }
+<div class="heading"><h1>Khách hàng</h1></div>
+<section class="panel">
+    <form method="get" asp-action="Index" class="filters">
+        <input type="search" name="search" class="form-control" value="@Context.Request.Query["search"]"
+               placeholder="Họ tên hoặc email" aria-label="Tìm khách hàng"/>
+        <button class="btn btn-success">Tìm kiếm</button><a asp-action="Index">Bỏ lọc</a>
+    </form>
+    <div class="table-responsive"><table class="table align-middle">
+        <thead><tr><th>Mã</th><th>Họ tên</th><th>Email</th><th>Đăng ký</th><th>Thao tác</th></tr></thead>
+        <tbody>
+        @foreach (var person in Model)
+        {
+            <tr>
+                <td>#@person.Id</td><td>@person.FullName</td><td>@person.Email</td>
+                <td>@person.RegisterDate?.ToString("dd/MM/yyyy")</td>
+                <td><a asp-action="Details" asp-route-id="@person.Id">Chi tiết →</a></td>
+            </tr>
+        }
+        </tbody>
+    </table></div>
+    @if (Model.Count == 0) { <p class="empty">Không tìm thấy khách hàng.</p> }
+    <partial name="_Pager"/>
+</section>

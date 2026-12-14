@@ -1,13 +1,9 @@
-﻿@{
-    ViewData["Title"] = "Truy cập bị từ chối";
+@{
+    ViewData["Title"] = "Không có quyền truy cập";
 }
-
-<div class="text-center py-5">
-    <h1 style="font-size: 90px; color: #bc5c35;">403</h1>
-
-    <h2>Bạn không có quyền truy cập</h2>
-
-    <p>Tài khoản của bạn không có quyền sử dụng chức năng này.</p>
-
-    <a asp-area="" asp-controller="Home" asp-action="Index" class="btn text-white" style="background-color: #bc5c35;">Quay về trang chủ</a>
+<div class="empty-state">
+    <span class="eyebrow">403</span>
+    <h1>Bạn không có quyền truy cập</h1>
+    <p>Hãy kiểm tra lại tài khoản đang đăng nhập.</p>
+    <a class="btn-shop-primary" asp-controller="Home" asp-action="Index">Về trang chủ</a>
 </div>

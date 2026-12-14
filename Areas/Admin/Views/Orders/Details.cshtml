@@ -1,0 +1,27 @@
+@model Order
+@{ ViewData["Title"] = "Chi tiết đơn"; }
+<div class="heading"><h1>Xử lý đơn hàng</h1><a asp-action="Index">← Danh sách đơn</a></div>
+<div class="order">
+    <partial name="~/Views/Shared/_OrderDetails.cshtml" model="Model"/>
+</div>
+@if (Model.Status is "Pending" or "Confirmed" or "Shipping")
+{
+    <section class="panel mt-4">
+        <h2>Cập nhật trạng thái</h2>
+        <form method="post" asp-action="UpdateStatus" asp-route-id="@Model.Id" class="filters mb-0" data-confirm="Bạn đã kiểm tra trạng thái đơn và muốn lưu thay đổi?">
+            <input type="hidden" name="expectedStatus" value="@Model.Status"/>
+            <select name="status" class="form-select" aria-label="Trạng thái mới" required>
+                <option value="">Chọn thao tác</option>
+                @if (Model.Status == "Pending") { <option value="Confirmed">Xác nhận đơn</option> }
+                @if (Model.Status == "Confirmed") { <option value="Shipping">Bắt đầu giao hàng</option> }
+                @if (Model.Status == "Shipping") { <option value="Completed">Đã giao và thu đủ tiền</option> }
+                @if (Model.Status != "Shipping" && Model.PaymentStatus == "Unpaid")
+                {
+                    <option value="Cancelled">Hủy đơn và hoàn kho</option>
+                }
+            </select>
+            <button class="btn btn-success">Cập nhật</button>
+        </form>
+    </section>
+}
+

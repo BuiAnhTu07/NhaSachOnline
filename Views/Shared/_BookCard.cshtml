@@ -1,0 +1,31 @@
+@model Product
+@{
+    var soldOut = (Model.Quantity ?? 0) < 1;
+    var priced = Model.Price > 0;
+}
+<article class="book-card">
+    <a class="book-link" asp-controller="Products" asp-action="Details" asp-route-id="@Model.Id">
+        <div class="book-cover">
+            <img data-cover="@Model.Id" data-book-title="@Model.Name" src="@Shop.Cover(Model.Image)" alt="" loading="lazy" referrerpolicy="no-referrer" />
+            @if (soldOut)
+            {
+                <span class="stock-label">Hết hàng</span>
+            }
+        </div>
+        <small>@(Model.Author?.Name ?? Model.Category?.Name ?? "Sách")</small>
+        <h3>@Model.Name</h3>
+    </a>
+    <div class="book-buy">
+        <strong>@(priced ? Shop.Money(Model.Price) : "Chưa có giá")</strong>
+        @if (!soldOut && priced)
+        {
+            <form asp-controller="Cart" asp-action="Add" method="post">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <input type="hidden" name="quantity" value="1" />
+                <button type="submit" class="quick-add" title="Thêm vào giỏ" aria-label="Thêm @Model.Name vào giỏ">
+                    <svg class="ico" aria-hidden="true"><use href="#bag"/></svg> <span>Thêm</span>
+                </button>
+            </form>
+        }
+    </div>
+</article>

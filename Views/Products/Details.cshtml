@@ -1,0 +1,63 @@
+@model Product
+@{
+    ViewData["Title"] = Model.Name;
+    var related = ViewBag.RelatedBooks as List<Product> ?? new List<Product>();
+}
+<nav class="shop-breadcrumb" aria-label="Vị trí">
+    <a asp-controller="Home" asp-action="Index">Trang chủ</a> /
+    <a asp-action="Index">Tất cả sách</a>
+    @if (Model.Category != null)
+    {
+        <span>/</span><a asp-action="Index" asp-route-categoryId="@Model.CategoryId">@Model.Category.Name</a>
+    }
+</nav>
+<section class="panel detail">
+    <div class="large-cover"><img data-cover="@Model.Id" data-book-title="@Model.Name" src="@Shop.Cover(Model.Image)" alt="Bìa @Model.Name" referrerpolicy="no-referrer" /></div>
+    <div>
+        <h1>@Model.Name</h1>
+        @if (Model.Author != null)
+        {
+            <a asp-action="Index" asp-route-authorId="@Model.AuthorId" class="author">@Model.Author.Name</a>
+        }
+        <p class="detail-price">@(Model.Price > 0 ? Shop.Money(Model.Price) : "Chưa cập nhật giá")</p>
+        @if (Model.Quantity > 0 && Model.Price > 0)
+        {
+            <p>Còn @Model.Quantity cuốn</p>
+            <form class="purchase" asp-controller="Cart" asp-action="Add" method="post">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <label for="quantity" class="visually-hidden">Số lượng</label>
+                <input class="form-control" type="number" id="quantity" name="quantity" min="1" max="@Model.Quantity" value="1" required />
+                <button class="btn-shop-accent" type="submit"><svg class="ico" aria-hidden="true"><use href="#bag"/></svg> Thêm vào giỏ</button>
+            </form>
+        }
+        else
+        {
+            <p class="alert alert-warning">Sách hiện chưa thể đặt mua.</p>
+        }
+        <dl class="specs">
+            @if (Model.Category != null) { <dt>Thể loại</dt><dd>@Model.Category.Name</dd> }
+            @if (Model.Publisher != null) { <dt>Nhà xuất bản</dt><dd>@Model.Publisher</dd> }
+            @if (Model.PublishYear != null) { <dt>Năm xuất bản</dt><dd>@Model.PublishYear</dd> }
+            @if (Model.PageCount != null) { <dt>Số trang</dt><dd>@Model.PageCount</dd> }
+            @if (Model.ISBN != null) { <dt>ISBN</dt><dd>@Model.ISBN</dd> }
+            <dt>Mã sách</dt><dd>#@Model.Id</dd>
+        </dl>
+    </div>
+</section>
+@if (!string.IsNullOrWhiteSpace(Model.Description))
+{
+    <section class="panel mt-4">
+        <h2>Giới thiệu sách</h2>
+        <p class="description">@Model.Description</p>
+    </section>
+}
+@if (related.Count > 0)
+{
+    <div class="section-heading"><h2>Có thể bạn cũng thích</h2></div>
+    <div class="book-grid">
+        @foreach (var book in related)
+        {
+            <partial name="_BookCard" model="book" />
+        }
+    </div>
+}

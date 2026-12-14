@@ -1,0 +1,38 @@
+@model List<Order>
+@{
+    ViewData["Title"] = "Đơn hàng";
+    var filter = Context.Request.Query["customerId"].ToString();
+}
+<div class="heading"><h1>Đơn hàng</h1>@if (filter != "") { <span>Khách hàng #@filter</span> }</div>
+<section class="panel">
+    <form method="get" asp-action="Index" class="filters">
+        @if (filter != "") { <input type="hidden" name="customerId" value="@filter"/> }
+        <input type="search" class="form-control" name="search" value="@Context.Request.Query["search"]"
+               aria-label="Tìm đơn hàng" placeholder="Mã đơn, người nhận, điện thoại"/>
+        <select name="status" class="form-select" aria-label="Trạng thái đơn">
+            <option value="">Mọi trạng thái</option>
+            @foreach (var status in new[] {"Pending", "Confirmed", "Shipping", "Completed", "Cancelled"})
+            {
+                <option value="@status" selected="@(Context.Request.Query["status"] == status)">@Shop.Status(status)</option>
+            }
+        </select>
+        <button class="btn btn-success">Tìm đơn</button><a asp-action="Index">Bỏ lọc</a>
+    </form>
+    <div class="table-responsive"><table class="table align-middle">
+        <thead><tr><th>Mã đơn</th><th>Người nhận</th><th>Thời gian đặt</th><th>Tổng tiền</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+        <tbody>
+        @foreach (var order in Model)
+        {
+            <tr>
+                <td>#@order.Id</td><td>@order.Fullname<small>@order.Phone</small></td>
+                <td>@order.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@Shop.Money(order.TotalAmount)</td>
+                <td><span class="pill @(order.Status is "Pending" or "Cancelled" ? "warning" : "")">@Shop.Status(order.Status)</span></td>
+                <td><a asp-action="Details" asp-route-id="@order.Id">Chi tiết →</a></td>
+            </tr>
+        }
+        </tbody>
+    </table></div>
+    @if (Model.Count == 0) { <p class="empty">Chưa có đơn hàng phù hợp.</p> }
+    <partial name="_Pager"/>
+</section>

@@ -1,0 +1,13 @@
+@model CustomerViewModel
+@{ ViewData["Title"] = "Chi tiết khách hàng"; }
+<div class="heading"><h1>Khách hàng #@Model.Id</h1><a asp-action="Index">← Danh sách</a></div>
+<section class="panel">
+    <h2>@Model.FullName</h2>
+    <p>@Model.Email</p>
+    <dl>
+        <dt>Ngày đăng ký</dt><dd>@Model.RegisterDate?.ToString("dd/MM/yyyy HH:mm")</dd>
+        <dt>Tổng số đơn</dt><dd>@ViewBag.OrderCount</dd>
+        <dt>Đã thanh toán cho đơn hoàn thành</dt><dd>@Shop.Money((decimal)ViewBag.Spent)</dd>
+    </dl>
+    <a asp-controller="Orders" asp-action="Index" asp-route-customerId="@Model.Id" class="btn btn-success">Xem đơn hàng</a>
+</section>

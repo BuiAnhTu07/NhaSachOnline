@@ -1,77 +1,124 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+@inject CartService Cart
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var cartCount = Cart.Count();
+}
+<!doctype html>
+<html lang="vi">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - NhaSachOnline</title>
-    <script type="importmap"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · Nhà Sách Online</title>
+    <link rel="icon" href="~/images/brand.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/NhaSachOnline.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/bookstore.css" asp-append-version="true" />
+    <script src="~/js/site.js" asp-append-version="true" defer></script>
+    @await RenderSectionAsync("Styles", required: false)
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">NhaSachOnline</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-
-                    <ul class="navbar-nav align-items-xs-center">
-    
-                        @if (User.Identity?.IsAuthenticated == true)
-                        {
-                            <li class="nav-item">
-                                <span class="nav-link text-dark">
-                                    <i class="bi bi-person-circle"></i> @User.Identity.Name
-                                </span>
-                            </li>
-                            <li class="nav-item">
-                                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
-                                    <button type="submit" class="btn btn-link nav-link text-dark">Đăng xuất</button>
+<body class="store-body">
+    <partial name="_Icons" />
+    <a class="visually-hidden-focusable" href="#content">Đến nội dung chính</a>
+    <header class="shop-header">
+        <div class="container header-main">
+            <a class="shop-logo" asp-area="" asp-controller="Home" asp-action="Index">
+                <img src="~/images/brand.svg" width="42" height="42" alt="" />
+                <span>Nhà Sách <em>Online</em></span>
+            </a>
+            <form class="search-box" asp-area="" asp-controller="Products" asp-action="Index" method="get" role="search">
+                <input type="search" name="search" value="@Context.Request.Query["search"]" maxlength="200"
+                       aria-label="Tìm sách" placeholder="Tìm sách, tác giả…" />
+                <button type="submit" aria-label="Tìm kiếm"><svg class="ico" aria-hidden="true"><use href="#search" /></svg></button>
+            </form>
+            <div class="header-actions">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <div class="dropdown">
+                        <button class="account-button dropdown-toggle" data-bs-toggle="dropdown" type="button" aria-expanded="false" aria-label="Tài khoản">
+                            <svg class="ico" aria-hidden="true"><use href="#user"/></svg>
+                            <span>@User.Identity.Name</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" asp-controller="Account" asp-action="Profile">Hồ sơ cá nhân</a></li>
+                            <li><a class="dropdown-item" asp-controller="Orders" asp-action="Index">Đơn hàng của tôi</a></li>
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li><a class="dropdown-item" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Trang quản trị</a></li>
+                            }
+                            <li><hr class="dropdown-divider" /></li>
+                            <li>
+                                <form asp-controller="Account" asp-action="Logout" method="post">
+                                    <button type="submit" class="dropdown-item text-danger">Đăng xuất</button>
                                 </form>
                             </li>
-                        }
-                        else
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Account" asp-action="Register">Đăng ký</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Đăng nhập</a>
-                            </li>
-                        }
-                    </ul>
-
-                </div>
+                        </ul>
+                    </div>
+                }
+                else
+                {
+                    <a class="account-button" asp-controller="Account" asp-action="Login">
+                        <svg class="ico" aria-hidden="true"><use href="#user"/></svg> Đăng nhập
+                    </a>
+                    <a class="register-button" asp-controller="Account" asp-action="Register">Đăng ký</a>
+                }
+                <a class="header-cart" asp-controller="Cart" asp-action="Index" aria-label="Giỏ hàng, @cartCount cuốn">
+                    <svg class="ico" aria-hidden="true"><use href="#bag"/></svg>
+                    <span class="cart-label">Giỏ hàng</span><span class="cart-badge">@cartCount</span>
+                </a>
+            </div>
+        </div>
+        <nav aria-label="Điều hướng chính" class="shop-nav">
+            <div class="container">
+                <a asp-controller="Home" asp-action="Index" aria-current="@(controller == "Home" && action == "Index" ? "page" : null)">Trang chủ</a>
+                <a asp-controller="Products" asp-action="Index" aria-current="@(controller == "Products" ? "page" : null)">Tất cả sách</a>
+                <a asp-controller="Orders" asp-action="Index" aria-current="@(controller == "Orders" ? "page" : null)">Đơn hàng</a>
+                <a asp-controller="Home" asp-action="Privacy" aria-current="@(action == "Privacy" ? "page" : null)">Chính sách</a>
+                <span class="nav-note"><svg class="ico" aria-hidden="true"><use href="#parcel"/></svg> Thanh toán khi nhận hàng</span>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
-
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - NhaSachOnline - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <main id="content" class="container shop-main">
+        @if (TempData["Success"] is string message)
+        {
+            <div role="status" class="alert alert-success">@message</div>
+        }
+        @if (TempData["Error"] is string error)
+        {
+            <div role="alert" class="alert alert-danger">@error</div>
+        }
+        @RenderBody()
+    </main>
+    <footer class="shop-footer">
+        <div class="container footer-content">
+            <div><h2>Nhà Sách Online</h2><p>Mở một cuốn sách, mở một thế giới.</p></div>
+            <div>
+                <h3>Nhà sách</h3>
+                <a asp-controller="Products" asp-action="Index">Khám phá sách</a>
+                <a asp-controller="Home" asp-action="Privacy">Chính sách bảo mật</a>
+            </div>
+            <div>
+                <h3>Mua sắm</h3>
+                <a asp-controller="Cart" asp-action="Index">Giỏ hàng của tôi</a>
+                <a asp-controller="Orders" asp-action="Index">Theo dõi đơn hàng</a>
+            </div>
+            <div>
+                <h3>Tài khoản</h3>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Account" asp-action="Profile">Thông tin cá nhân</a>
+                    <form asp-controller="Account" asp-action="Logout" method="post"><button type="submit">Đăng xuất</button></form>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login">Đăng nhập</a>
+                    <a asp-controller="Account" asp-action="Register">Đăng ký tài khoản</a>
+                }
+            </div>
         </div>
+        <div class="container copyright">© @DateTime.Now.Year Nhà Sách Online</div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

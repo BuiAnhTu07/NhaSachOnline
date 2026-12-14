@@ -1,0 +1,37 @@
+@model List<Order>
+@{
+    ViewData["Title"] = "Đơn hàng của tôi";
+    int current = ViewBag.Page ?? 1;
+    int total = ViewBag.TotalPages ?? 1;
+}
+<div class="section-heading"><h1>Đơn hàng của tôi</h1></div>
+@if (!Model.Any())
+{
+    <section class="empty-state">
+        <svg class="ico" aria-hidden="true"><use href="#parcel"/></svg>
+        <h2>Bạn chưa có đơn hàng nào</h2>
+        <a asp-controller="Products" asp-action="Index" class="btn-shop-primary">Chọn sách</a>
+    </section>
+}
+else
+{
+    <div class="panel">
+        @foreach (var order in Model)
+        {
+            <a asp-action="Details" asp-route-id="@order.Id" class="order-row">
+                <span>Đơn #@order.Id <small>@order.OrderDate.ToString("dd/MM/yyyy HH:mm")</small></span>
+                <span class="status">@Shop.Status(order.Status)</span>
+                <strong>@Shop.Money(order.TotalAmount)</strong>
+                <span>Chi tiết →</span>
+            </a>
+        }
+    </div>
+}
+@if (total > 1)
+{
+    <nav class="pages" aria-label="Chọn trang">
+        @if (current > 1) { <a asp-action="Index" asp-route-page="@(current - 1)">← Trước</a> }
+        <span>@current / @total</span>
+        @if (current < total) { <a asp-action="Index" asp-route-page="@(current + 1)">Sau →</a> }
+    </nav>
+}

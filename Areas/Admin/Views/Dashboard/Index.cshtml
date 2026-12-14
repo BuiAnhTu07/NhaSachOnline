@@ -1,120 +1,48 @@
-﻿@model NhaSachOnline.ViewModel.DashboardViewModel
-
-@{
-    ViewData["Title"] = "Tổng quan hệ thống";
-}
-
-<link rel="stylesheet" href="~/css/Dashboard.css" asp-append-version="true" />
-
-<div class="dashboard">
-
-    <div class="dashboard-heading">
-        <h1>Tổng quan hệ thống</h1>
-        <p>Thống kê hoạt động và tình trạng kho sách</p>
-    </div>
-
-    <div class="dashboard-grid">
-
-        <div class="dashboard-card">
-            <span>Tổng sản phẩm</span>
-            <h2>@Model.TotalProducts</h2>
-            <p>Số đầu sách trong hệ thống</p>
-        </div>
-
-        <div class="dashboard-card">
-            <span>Sách trong kho</span>
-            <h2>@Model.TotalStock</h2>
-            <p>Tổng số cuốn sách còn lại</p>
-        </div>
-
-        <div class="dashboard-card">
-            <span>Khách hàng</span>
-            <h2>@Model.TotalCustomers</h2>
-            <p>Tài khoản khách hàng</p>
-        </div>
-
-        <div class="dashboard-card">
-            <span>Quản trị viên</span>
-            <h2>@Model.TotalAdmins</h2>
-            <p>Tài khoản quản trị hệ thống</p>
-        </div>
-
-        <div class="dashboard-card dashboard-warning">
-            <span>Cảnh báo tồn kho</span>
-            <h2>@Model.LowStockProducts</h2>
-            <p>Sản phẩm có số lượng từ 5 trở xuống</p>
-        </div>
-
-        <div class="dashboard-card">
-            <span>Giá trị tồn kho</span>
-            <h2>@Model.TotalInventoryValue.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN")) đ</h2>
-            <p>Tổng giá trị kho theo giá bán</p>
-        </div>
-
-    </div>
-
-    <div class="dashboard-table">
-
-        <div class="dashboard-table-header">
-            <div>
-                <h3>Cảnh báo tồn kho</h3>
-                <p>Danh sách sản phẩm cần kiểm tra và bổ sung</p>
-            </div>
-
-            <a asp-area="Admin" asp-controller="Products" asp-action="Index" class="dashboard-button">Quản lý sản phẩm</a>
-        </div>
-
-        @if (Model.LowStockProductList.Count == 0)
+@model DashboardViewModel
+@{ ViewData["Title"] = "Tổng quan"; }
+<div class="heading">
+    <h1>Hoạt động cửa hàng</h1>
+    <a class="btn btn-success" asp-controller="Products" asp-action="Create">＋ Thêm sách</a>
+</div>
+<div class="metrics">
+    <a asp-controller="Orders" asp-action="Index" asp-route-status="Completed">
+        Doanh thu <strong>@Shop.Money(Model.Revenue)</strong><small>Đơn hoàn thành đã thanh toán</small>
+    </a>
+    <a asp-controller="Orders" asp-action="Index" asp-route-status="Pending">
+        Chờ xác nhận <strong>@Model.Pending đơn</strong><small>Xem đơn hàng →</small>
+    </a>
+    <a asp-controller="Products" asp-action="Index">
+        Tồn kho <strong>@Model.TotalStock cuốn</strong><small>@Model.TotalProducts đầu sách</small>
+    </a>
+    <a asp-controller="Customers" asp-action="Index">
+        Khách hàng <strong>@Model.TotalCustomers</strong><small>@Model.TotalAdmins tài khoản quản trị</small>
+    </a>
+</div>
+<div class="overview">
+    <section class="panel">
+        <div class="heading"><h2>Đơn mới nhất</h2><a asp-controller="Orders" asp-action="Index">Tất cả →</a></div>
+        @if (Model.LatestOrders.Count == 0) { <p class="empty">Chưa có đơn hàng.</p> }
+        @foreach (var order in Model.LatestOrders)
         {
-            <div class="dashboard-empty">
-                Không có sản phẩm nào cần cảnh báo tồn kho.
-            </div>
+            <a class="record" asp-controller="Orders" asp-action="Details" asp-route-id="@order.Id">
+                <span>#@order.Id · @order.Fullname<small>@order.OrderDate.ToString("dd/MM/yyyy HH:mm")</small></span>
+                <span>@Shop.Money(order.TotalAmount)<small>@Shop.Status(order.Status)</small></span>
+            </a>
         }
-        else
+    </section>
+    <section class="panel">
+        <div class="heading">
+            <h2>Sắp hết hàng (@Model.LowStockProducts)</h2>
+            <a asp-controller="Products" asp-action="Index" asp-route-low="true">Tất cả →</a>
+        </div>
+        @if (Model.LowStockProductList.Count == 0) { <p class="empty">Không có sách còn từ 5 cuốn trở xuống.</p> }
+        @foreach (var book in Model.LowStockProductList)
         {
-            <div class="table-responsive">
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Tên sản phẩm</th>
-                            <th>Giá bán</th>
-                            <th>Số lượng</th>
-                            <th>Trạng thái</th>
-                            <th>Thao tác</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        @foreach (var item in Model.LowStockProductList)
-                        {
-                            <tr>
-                                <td>@item.Id</td>
-                                <td>@item.Name</td>
-                                <td>@Html.DisplayFor(modelItem => item.Price) đ</td>
-                                <td>@item.Quantity</td>
-
-                                <td>
-                                    @if (item.Quantity == 0)
-                                    {
-                                        <span class="stock-status stock-empty">Hết hàng</span>
-                                    }
-                                    else
-                                    {
-                                        <span class="stock-status stock-low">Sắp hết hàng</span>
-                                    }
-                                </td>
-
-                                <td>
-                                    <a asp-area="Admin" asp-controller="Products" asp-action="Edit" asp-route-id="@item.Id" class="dashboard-edit">Cập nhật</a>
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
+            <a class="record" asp-controller="Products" asp-action="Edit" asp-route-id="@book.Id">
+                <img data-cover="@book.Id" data-book-title="@book.Name" referrerpolicy="no-referrer" src="@Shop.Cover(book.Image)" alt="" /><span>@book.Name</span>
+                <span class="pill warning">@(book.Quantity ?? 0) cuốn</span>
+            </a>
         }
-
-    </div>
-
+        <div class="record"><small>Giá trị kho theo giá bán</small><strong>@Shop.Money(Model.TotalInventoryValue)</strong></div>
+    </section>
 </div>

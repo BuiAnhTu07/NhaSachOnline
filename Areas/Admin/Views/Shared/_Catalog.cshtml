@@ -1,0 +1,53 @@
+@model List<CatalogEntry>
+@{
+    var isAuthor = ViewContext.RouteData.Values["controller"]?.ToString() == "Authors";
+    var title = isAuthor ? "tác giả" : "thể loại";
+    var field = isAuthor ? "biography" : "description";
+    var note = isAuthor ? "Tiểu sử" : "Mô tả";
+    var nameLength = isAuthor ? 150 : 100;
+    var noteLength = isAuthor ? 20000 : 500;
+}
+<div class="heading"><h1>@ViewData["Title"]</h1></div>
+<div class="catalog">
+    <section class="panel">
+        <h2>Thêm @title</h2>
+        <form asp-action="Save" method="post">
+            <input type="hidden" name="id" value="0"/>
+            <label for="new-name">Tên @title *</label>
+            <input id="new-name" class="form-control mb-3" name="name" maxlength="@nameLength" required/>
+            <label for="new-note">@note</label>
+            <textarea id="new-note" class="form-control mb-3" name="@field" maxlength="@noteLength" rows="4"></textarea>
+            <button class="btn btn-success">Thêm @title</button>
+        </form>
+    </section>
+    <section class="panel">
+        <form method="get" asp-action="Index" class="filters">
+            <input class="form-control" type="search" name="search" value="@Context.Request.Query["search"]" placeholder="Tên @title" aria-label="Tìm @title"/>
+            <button class="btn btn-success">Tìm kiếm</button><a asp-action="Index">Bỏ lọc</a>
+        </form>
+        @if (Model.Count == 0) { <p class="empty">Chưa có @title phù hợp.</p> }
+        @foreach (var entry in Model)
+        {
+            <details>
+                <summary>@entry.Name <span class="pill">@entry.Count đầu sách</span></summary>
+                <form asp-action="Save" method="post" class="my-3">
+                    <input type="hidden" name="id" value="@entry.Id"/>
+                    <label for="name-@entry.Id">Tên @title *</label>
+                    <input id="name-@entry.Id" class="form-control mb-3" name="name" maxlength="@nameLength" value="@entry.Name" required/>
+                    <label for="note-@entry.Id">@note</label>
+                    <textarea id="note-@entry.Id" class="form-control mb-3" name="@field" maxlength="@noteLength" rows="3">@entry.Note</textarea>
+                    <button class="btn btn-success">Lưu thay đổi</button>
+                </form>
+                @if (entry.Count == 0)
+                {
+                    <form asp-action="Delete" method="post" class="actions">
+                        <input type="hidden" name="id" value="@entry.Id"/>
+                        <label><input type="checkbox" required/> Xác nhận xóa @title này</label>
+                        <button class="btn btn-outline-danger btn-sm">Xóa</button>
+                    </form>
+                }
+            </details>
+        }
+        <partial name="_Pager"/>
+    </section>
+</div>
